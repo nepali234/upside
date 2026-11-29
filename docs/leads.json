@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T21:16:53Z",
+ "updatedAt": "2026-11-29T21:26:51Z",
  "backfilled": true,
  "errors": [],
  "leads": [
@@ -2915,6 +2915,48 @@
   },
   "ElastixAI": {
    "checkedAt": "2026-11-28T21:16:53Z"
+  },
+  "Edera": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Tensor9": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Hyphen AI": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "logcat.ai": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Devplan": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Ridge AI": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Thira": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Tektonic AI": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Pay-i": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "AZX": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Bayou Energy": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Clearly AI": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "Staris": {
+   "checkedAt": "2026-11-29T21:26:51Z"
+  },
+  "StepSecurity": {
+   "checkedAt": "2026-11-29T21:26:51Z"
   }
  }
 }
