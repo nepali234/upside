@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T21:26:51Z",
+ "updatedAt": "2026-12-01T04:10:49Z",
  "backfilled": true,
  "errors": [],
  "leads": [
@@ -2453,16 +2453,6 @@
    "board": "ashby",
    "slug": "level",
    "careersUrl": "https://jobs.ashbyhq.com/level",
-   "checkedAt": "2026-11-28T21:16:53Z"
-  },
-  {
-   "name": "StormSensor",
-   "stage": "funding",
-   "amount": "$10M",
-   "date": "2021-12-01T18:16:42Z",
-   "sourceTitle": "StormSensor raises $10M for rain management tech amid severe flooding across the world",
-   "sourceUrl": "https://www.geekwire.com/2021/stormsensor-raises-10m-for-rain-management-tech-amid-severe-flooding-across-the-world/",
-   "firstSeen": "2026-11-27T04:43:54Z",
    "checkedAt": "2026-11-28T21:16:53Z"
   }
  ],

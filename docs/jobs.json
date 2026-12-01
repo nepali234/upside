@@ -1,9 +1,142 @@
 {
- "updatedAt": "2026-11-29T21:28:02Z",
+ "updatedAt": "2026-12-01T04:11:46Z",
  "errors": [
   "Whatnot: HTTPError: HTTP Error 404: Not Found"
  ],
  "jobs": [
+  {
+   "id": "gh-spacex-8966181002",
+   "title": "Infrastructure Engineer (Starlink)",
+   "location": "Redmond, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8966181002?gh_jid=8966181002",
+   "postedAt": "2026-11-30T22:29:04Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-spacex-8959037002",
+   "title": "Site Reliability Engineer, Observability (Starlink)",
+   "location": "Redmond, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8959037002?gh_jid=8959037002",
+   "postedAt": "2026-11-30T16:00:58Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-spacex-8955830002",
+   "title": "Software Engineer, Kernels/CUDA (C++)",
+   "location": "Seattle, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8955830002?gh_jid=8955830002",
+   "postedAt": "2026-11-30T20:50:11Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-spacex-8946077002",
+   "title": "Software Engineer, Linux Kernel",
+   "location": "Seattle, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8946077002?gh_jid=8946077002",
+   "postedAt": "2026-11-30T20:47:03Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-spacex-8955825002",
+   "title": "Software Engineer, Network (C++)",
+   "location": "Seattle, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8955825002?gh_jid=8955825002",
+   "postedAt": "2026-11-30T20:43:37Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-spacex-8955832002",
+   "title": "Software Engineer, Training/Inference (C++)",
+   "location": "Seattle, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8955832002?gh_jid=8955832002",
+   "postedAt": "2026-11-30T20:22:16Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-spacex-8966313002",
+   "title": "Wireless Software Engineer (Starlink)",
+   "location": "Redmond, WA",
+   "url": "https://boards.greenhouse.io/spacex/jobs/8966313002?gh_jid=8966313002",
+   "postedAt": "2026-12-01T00:12:03Z",
+   "company": "SpaceX",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "ab-snowflake-588be0e2-889d-4324-a72a-48fc0b1d9594",
+   "title": "Software Engineer — Engineering Systems, Continuous Integration",
+   "location": "US-WA-Bellevue · Remote",
+   "url": "https://jobs.ashbyhq.com/snowflake/588be0e2-889d-4324-a72a-48fc0b1d9594",
+   "postedAt": "2026-11-30T18:33:09Z",
+   "company": "Snowflake",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "gh-hubblenetwork-5494278008",
+   "title": "Embedded Systems Engineer – System Calibration",
+   "location": "Seattle, Washington, United States",
+   "url": "https://hubble.com/careers?gh_jid=5494278008",
+   "postedAt": "2026-11-30T22:04:00Z",
+   "company": "Hubble Network",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
+  {
+   "id": "sf-simplify-a1600a0c-a776-4d1e-b33c-49739c49c015",
+   "title": "Data Engineering Graduate",
+   "location": "Leicester, UK · Bexhill, Bexhill-on-Sea, UK",
+   "url": "https://hastingsdirect.wd3.myworkdayjobs.com/external_careers/job/Bexhill/Data-Engineering-Graduate_60014335",
+   "postedAt": "2026-11-30T00:00:00Z",
+   "company": "Hastings Direct",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true,
+   "source": "Simplify New Grad"
+  },
+  {
+   "id": "sf-simplify-d4acd048-f252-408a-bebc-bc2b0cf621bc",
+   "title": "Graduate Data Engineer",
+   "location": "Leicester, UK · Bexhill, Bexhill-on-Sea, UK",
+   "url": "https://hastingsdirect.wd3.myworkdayjobs.com/external_careers/job/Leicester/Data-Engineering-Graduate_60014336",
+   "postedAt": "2026-11-30T00:00:00Z",
+   "company": "Hastings Direct",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true,
+   "source": "Simplify New Grad"
+  },
+  {
+   "id": "go-google-123875894824444614",
+   "title": "ML Systems Software Engineer, Cloud AI",
+   "location": "Seattle, WA, USA",
+   "url": "https://www.google.com/about/careers/applications/jobs/results/123875894824444614-ml-systems-software-engineer-cloud-ai",
+   "company": "Google",
+   "firstSeen": "2026-12-01T04:10:50Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true
+  },
   {
    "id": "lv-viome-248dcfc8-96be-43e2-8b0b-b46255ac6e1b",
    "title": "Full-Stack Software Engineer — PRO Team",
@@ -12,7 +145,7 @@
    "postedAt": "2026-09-28T19:03:58Z",
    "company": "Viome",
    "firstSeen": "2026-11-27T22:18:45Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -23,7 +156,7 @@
    "postedAt": "2026-11-27T17:11:31Z",
    "company": "Stripe",
    "firstSeen": "2026-11-27T22:18:45Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -34,7 +167,7 @@
    "postedAt": "2026-10-16T22:59:45Z",
    "company": "Read AI",
    "firstSeen": "2026-11-27T22:18:45Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -45,7 +178,7 @@
    "postedAt": "2026-11-18T22:16:47Z",
    "company": "Read AI",
    "firstSeen": "2026-11-27T22:18:45Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -56,7 +189,7 @@
    "postedAt": "2026-09-10T16:49:16Z",
    "company": "Archera",
    "firstSeen": "2026-11-27T22:18:45Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -67,7 +200,7 @@
    "postedAt": "2026-11-02T17:17:31Z",
    "company": "Truveta",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -78,7 +211,7 @@
    "postedAt": "2026-09-29T16:50:12Z",
    "company": "Temporal",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -89,7 +222,7 @@
    "postedAt": "2026-09-18T14:51:37Z",
    "company": "Temporal",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -100,7 +233,7 @@
    "postedAt": "2026-07-28T22:20:47Z",
    "company": "Snowflake",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -111,7 +244,7 @@
    "postedAt": "2026-02-06T22:52:57Z",
    "company": "Snowflake",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -122,7 +255,7 @@
    "postedAt": "2026-09-25T22:42:33Z",
    "company": "Snowflake",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -133,7 +266,7 @@
    "postedAt": "2026-10-30T16:57:33Z",
    "company": "Snowflake",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -144,7 +277,7 @@
    "postedAt": "2026-11-12T20:54:32Z",
    "company": "Snowflake",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -155,7 +288,7 @@
    "postedAt": "2026-11-18T17:27:08Z",
    "company": "Snowflake",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -166,7 +299,7 @@
    "postedAt": "2026-11-02T22:24:23Z",
    "company": "Silkline",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Hacker News Who's Hiring"
   },
@@ -178,7 +311,7 @@
    "postedAt": "2026-11-05T17:56:33Z",
    "company": "Scowtt",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -189,7 +322,7 @@
    "postedAt": "2026-08-18T20:50:58Z",
    "company": "SageOx",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -200,7 +333,7 @@
    "postedAt": "2026-09-21T22:41:18Z",
    "company": "Qumulo",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -211,7 +344,7 @@
    "postedAt": "2026-10-05T20:42:04Z",
    "company": "Pinterest",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -222,7 +355,7 @@
    "postedAt": "2026-04-15T16:54:42Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -233,7 +366,7 @@
    "postedAt": "2024-12-10T18:27:47Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -244,7 +377,7 @@
    "postedAt": "2025-10-17T19:57:46Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -255,7 +388,7 @@
    "postedAt": "2026-10-22T16:41:00Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -266,7 +399,7 @@
    "postedAt": "2025-10-06T20:14:35Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -277,7 +410,7 @@
    "postedAt": "2026-05-04T18:54:22Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -288,7 +421,7 @@
    "postedAt": "2026-03-17T00:54:56Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -299,7 +432,7 @@
    "postedAt": "2026-03-17T00:56:17Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -310,7 +443,7 @@
    "postedAt": "2026-03-26T17:11:13Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -321,7 +454,7 @@
    "postedAt": "2026-03-26T17:15:00Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -332,7 +465,7 @@
    "postedAt": "2026-08-14T23:27:55Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -343,18 +476,7 @@
    "postedAt": "2026-05-10T17:33:59Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
-   "open": true
-  },
-  {
-   "id": "ab-openai-0b9e565a-ae5f-40fc-8350-b59f71f76df1",
-   "title": "Software Engineer, Host Assurance",
-   "location": "San Francisco · Seattle · US - Remote · Remote",
-   "url": "https://jobs.ashbyhq.com/openai/0b9e565a-ae5f-40fc-8350-b59f71f76df1",
-   "postedAt": "2026-09-05T14:19:37Z",
-   "company": "OpenAI",
-   "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -365,7 +487,7 @@
    "postedAt": "2026-10-29T03:12:08Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -376,7 +498,7 @@
    "postedAt": "2026-11-24T23:41:30Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -387,7 +509,7 @@
    "postedAt": "2026-11-24T23:39:23Z",
    "company": "OpenAI",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -398,7 +520,7 @@
    "postedAt": "2026-08-10T15:31:22Z",
    "company": "K2 Space",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -409,7 +531,7 @@
    "postedAt": "2026-08-07T21:57:43Z",
    "company": "K2 Space",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -420,7 +542,7 @@
    "postedAt": "2026-10-23T16:06:21Z",
    "company": "Gradial",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -431,7 +553,7 @@
    "postedAt": "2026-10-20T18:26:39Z",
    "company": "Gradial",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -442,7 +564,8 @@
    "company": "Google",
    "firstSeen": "2026-11-27T04:45:25Z",
    "lastSeen": "2026-11-29T21:26:57Z",
-   "open": true
+   "open": false,
+   "closedAt": "2026-12-01T04:10:50Z"
   },
   {
    "id": "go-google-101544438928417478",
@@ -451,7 +574,7 @@
    "url": "https://www.google.com/about/careers/applications/jobs/results/101544438928417478-software-engineer-generative-media-ai-apparel-ml",
    "company": "Google",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -461,7 +584,7 @@
    "url": "https://www.google.com/about/careers/applications/jobs/results/116974862706057926-software-engineer-proof-and-verification-engineer",
    "company": "Google",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -471,7 +594,7 @@
    "url": "https://www.google.com/about/careers/applications/jobs/results/99790896123257542-software-engineer-knowledge-catalog-for-ai",
    "company": "Google",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -482,7 +605,8 @@
    "company": "Google",
    "firstSeen": "2026-11-27T04:45:25Z",
    "lastSeen": "2026-11-29T21:26:57Z",
-   "open": true
+   "open": false,
+   "closedAt": "2026-12-01T04:10:50Z"
   },
   {
    "id": "go-google-140592058938073798",
@@ -491,7 +615,7 @@
    "url": "https://www.google.com/about/careers/applications/jobs/results/140592058938073798-forward-deployed-engineer-geo-auto",
    "company": "Google",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -502,7 +626,7 @@
    "postedAt": "2026-08-25T17:19:29Z",
    "company": "Echodyne",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -513,7 +637,7 @@
    "postedAt": "2026-09-22T23:04:46Z",
    "company": "Echodyne",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -524,7 +648,7 @@
    "postedAt": "2026-07-23T13:26:05Z",
    "company": "Echodyne",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -535,7 +659,7 @@
    "postedAt": "2025-12-03T21:53:03Z",
    "company": "Brinc",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -546,7 +670,7 @@
    "postedAt": "2026-07-02T21:43:37Z",
    "company": "Brinc",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -557,7 +681,7 @@
    "postedAt": "2026-11-04T17:23:30Z",
    "company": "Axon",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -569,7 +693,8 @@
    "company": "Avante",
    "firstSeen": "2026-11-27T04:45:25Z",
    "lastSeen": "2026-11-29T21:26:57Z",
-   "open": true
+   "open": false,
+   "closedAt": "2026-12-01T04:10:50Z"
   },
   {
    "id": "ab-aurora-operations-inc-b557e5a3-73b1-4b4b-98a2-651efc8be2d0",
@@ -579,7 +704,7 @@
    "postedAt": "2026-10-06T16:17:41Z",
    "company": "Aurora",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -590,7 +715,7 @@
    "postedAt": "2026-10-09T00:32:39Z",
    "company": "Aurelian",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -601,7 +726,7 @@
    "postedAt": "2026-11-02T19:46:22Z",
    "company": "Aurelian",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -612,7 +737,7 @@
    "postedAt": "2026-08-10T15:38:26Z",
    "company": "Armada",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -623,7 +748,7 @@
    "postedAt": "2026-10-19T20:20:56Z",
    "company": "Anthropic",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -634,7 +759,7 @@
    "postedAt": "2026-08-24T21:20:13Z",
    "company": "Anthropic",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -645,7 +770,7 @@
    "postedAt": "2026-09-09T00:26:16Z",
    "company": "Anthropic",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -656,7 +781,7 @@
    "postedAt": "2026-10-01T15:27:13Z",
    "company": "Anthropic",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -667,7 +792,7 @@
    "postedAt": "2026-10-16T08:03:37Z",
    "company": "AIM",
    "firstSeen": "2026-11-27T04:45:25Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -678,7 +803,7 @@
    "postedAt": "2026-11-26T00:07:50Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -689,7 +814,7 @@
    "postedAt": "2026-11-26T00:13:33Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -700,7 +825,7 @@
    "postedAt": "2026-11-26T00:21:01Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -711,7 +836,7 @@
    "postedAt": "2026-11-26T00:13:38Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -722,7 +847,7 @@
    "postedAt": "2026-11-26T00:13:42Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -733,7 +858,7 @@
    "postedAt": "2026-11-26T00:21:04Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -744,7 +869,7 @@
    "postedAt": "2026-11-25T00:00:00Z",
    "company": "Sonos",
    "firstSeen": "2026-11-26T22:33:30Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -756,7 +881,7 @@
    "postedAt": "2026-11-24T17:31:26Z",
    "company": "Stripe",
    "firstSeen": "2026-11-24T23:15:05Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -767,7 +892,7 @@
    "postedAt": "2026-11-24T07:34:28Z",
    "company": "Serko",
    "firstSeen": "2026-11-24T23:15:05Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -792,7 +917,7 @@
    "postedAt": "2026-11-12T16:40:35Z",
    "company": "DMC Engineering",
    "firstSeen": "2026-11-24T23:15:05Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -816,7 +941,7 @@
    "postedAt": "2026-11-23T21:41:28Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-24T01:11:33Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -827,7 +952,7 @@
    "postedAt": "2026-11-18T00:00:00Z",
    "company": "Walmart",
    "firstSeen": "2026-11-21T20:13:43Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -840,7 +965,8 @@
    "company": "SpaceX",
    "firstSeen": "2026-11-20T21:30:14Z",
    "lastSeen": "2026-11-29T21:26:57Z",
-   "open": true
+   "open": false,
+   "closedAt": "2026-12-01T04:10:50Z"
   },
   {
    "id": "gh-spacex-8943795002",
@@ -850,7 +976,7 @@
    "postedAt": "2026-11-20T20:49:41Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-20T21:30:14Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -861,7 +987,7 @@
    "postedAt": "2026-11-19T01:03:29Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-19T21:46:11Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -872,7 +998,7 @@
    "postedAt": "2026-11-18T20:54:59Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-18T21:34:00Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -908,7 +1034,7 @@
    "postedAt": "2026-11-16T19:39:58Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-16T23:00:26Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -957,7 +1083,7 @@
    "postedAt": "2026-11-13T23:39:08Z",
    "company": "H2O.ai",
    "firstSeen": "2026-11-14T18:50:44Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -969,7 +1095,7 @@
    "postedAt": "2026-11-14T01:13:30Z",
    "company": "Baseten",
    "firstSeen": "2026-11-14T18:50:44Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -980,7 +1106,7 @@
    "postedAt": "2026-11-11T00:00:00Z",
    "company": "Salesforce",
    "firstSeen": "2026-11-12T21:04:19Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -992,7 +1118,7 @@
    "postedAt": "2026-11-11T00:00:00Z",
    "company": "Salesforce",
    "firstSeen": "2026-11-12T21:04:19Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1043,10 +1169,9 @@
    "postedAt": "2026-11-09T23:38:15Z",
    "company": "Microsoft",
    "firstSeen": "2026-11-10T20:35:43Z",
-   "lastSeen": "2026-11-24T23:15:05Z",
-   "open": false,
-   "source": "Simplify New Grad",
-   "closedAt": "2026-11-25T22:43:06Z"
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true,
+   "source": "Simplify New Grad"
   },
   {
    "id": "sf-simplify-4d117eb5-e4cd-4625-bc89-63338bb2dd70",
@@ -1069,7 +1194,7 @@
    "postedAt": "2026-11-05T23:30:05Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-06T20:04:11Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -1080,7 +1205,7 @@
    "postedAt": "2026-11-05T23:37:10Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-06T20:04:11Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -1104,7 +1229,7 @@
    "postedAt": "2026-11-04T00:00:00Z",
    "company": "Nooks",
    "firstSeen": "2026-11-05T20:48:54Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1129,7 +1254,7 @@
    "postedAt": "2026-09-15T01:08:52Z",
    "company": "Atlassian",
    "firstSeen": "2026-11-05T20:48:54Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1141,7 +1266,7 @@
    "postedAt": "2026-10-05T22:03:59Z",
    "company": "Atlassian",
    "firstSeen": "2026-11-05T20:48:54Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1153,7 +1278,7 @@
    "postedAt": "2026-11-03T22:32:39Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-04T20:31:59Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -1229,7 +1354,7 @@
    "postedAt": "2026-11-02T20:33:43Z",
    "company": "SpaceX",
    "firstSeen": "2026-11-02T22:28:07Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -1253,7 +1378,7 @@
    "postedAt": "2026-06-11T18:02:53Z",
    "company": "Nuance Labs",
    "firstSeen": "2026-10-31T17:54:47Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1265,7 +1390,7 @@
    "postedAt": "2026-09-03T15:06:05Z",
    "company": "Anduril",
    "firstSeen": "2026-10-31T17:54:47Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -1276,10 +1401,9 @@
    "postedAt": "2026-10-29T00:00:00Z",
    "company": "Zoom",
    "firstSeen": "2026-10-30T18:49:17Z",
-   "lastSeen": "2026-11-10T20:35:43Z",
-   "open": false,
-   "source": "Simplify New Grad",
-   "closedAt": "2026-11-12T21:04:19Z"
+   "lastSeen": "2026-12-01T04:10:50Z",
+   "open": true,
+   "source": "Simplify New Grad"
   },
   {
    "id": "gh-stripe-8332676",
@@ -1350,7 +1474,7 @@
    "postedAt": "2026-10-26T22:41:48Z",
    "company": "Microsoft",
    "firstSeen": "2026-10-27T18:55:55Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1427,7 +1551,7 @@
    "postedAt": "2026-08-03T06:15:12Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1439,7 +1563,7 @@
    "postedAt": "2026-08-03T06:15:11Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1451,7 +1575,7 @@
    "postedAt": "2026-08-03T06:15:11Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1463,7 +1587,7 @@
    "postedAt": "2026-08-03T06:15:10Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1475,7 +1599,7 @@
    "postedAt": "2026-08-04T09:20:11Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1487,7 +1611,7 @@
    "postedAt": "2026-08-04T09:20:13Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1499,7 +1623,7 @@
    "postedAt": "2026-08-06T01:18:29Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1511,7 +1635,7 @@
    "postedAt": "2026-08-06T01:18:25Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1523,7 +1647,7 @@
    "postedAt": "2026-08-06T01:18:29Z",
    "company": "TikTok",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1547,7 +1671,7 @@
    "postedAt": "2026-10-21T06:15:04Z",
    "company": "Storable",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1611,7 +1735,7 @@
    "postedAt": "2026-07-04T14:08:12Z",
    "company": "Preference Model",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1779,7 +1903,7 @@
    "postedAt": "2026-09-04T14:54:29Z",
    "company": "DoorDash",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1804,7 +1928,7 @@
    "postedAt": "2026-08-17T00:00:00Z",
    "company": "CACI",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1816,7 +1940,7 @@
    "postedAt": "2026-04-27T09:06:58Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1828,7 +1952,7 @@
    "postedAt": "2026-06-03T06:08:20Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1840,7 +1964,7 @@
    "postedAt": "2026-06-03T06:08:17Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1852,7 +1976,7 @@
    "postedAt": "2026-08-03T09:16:45Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1864,7 +1988,7 @@
    "postedAt": "2026-08-03T09:16:38Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1876,7 +2000,7 @@
    "postedAt": "2026-08-14T09:31:10Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1888,7 +2012,7 @@
    "postedAt": "2026-08-14T09:31:14Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1900,7 +2024,7 @@
    "postedAt": "2026-08-14T09:31:14Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1912,7 +2036,7 @@
    "postedAt": "2026-08-12T22:43:28Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1924,7 +2048,7 @@
    "postedAt": "2026-09-18T22:20:16Z",
    "company": "ByteDance",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1962,7 +2086,7 @@
    "postedAt": "2026-08-31T00:00:00Z",
    "company": "Blue Origin",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1974,7 +2098,7 @@
    "postedAt": "2026-08-31T00:00:00Z",
    "company": "Blue Origin",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -1999,7 +2123,7 @@
    "postedAt": "2026-09-24T00:00:00Z",
    "company": "Adobe",
    "firstSeen": "2026-10-25T03:43:46Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "source": "Simplify New Grad"
   },
@@ -2023,7 +2147,7 @@
    "postedAt": "2026-03-20T22:42:51Z",
    "company": "Stoke Space",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2034,7 +2158,7 @@
    "postedAt": "2026-09-01T15:18:56Z",
    "company": "Stoke Space",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2045,7 +2169,7 @@
    "postedAt": "2026-09-17T22:32:33Z",
    "company": "Starfish Space",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2080,7 +2204,7 @@
    "postedAt": "2026-08-11T17:29:55Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2091,7 +2215,7 @@
    "postedAt": "2026-07-30T23:49:33Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2102,7 +2226,7 @@
    "postedAt": "2026-09-11T16:31:22Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2113,7 +2237,7 @@
    "postedAt": "2026-10-21T17:12:59Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2124,7 +2248,7 @@
    "postedAt": "2026-08-18T03:23:04Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2135,7 +2259,7 @@
    "postedAt": "2026-10-22T16:15:36Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2146,7 +2270,7 @@
    "postedAt": "2026-10-22T16:15:39Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2157,7 +2281,7 @@
    "postedAt": "2026-08-27T15:14:20Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2192,7 +2316,7 @@
    "postedAt": "2026-08-11T21:49:07Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2203,7 +2327,7 @@
    "postedAt": "2026-08-12T19:02:26Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2214,7 +2338,7 @@
    "postedAt": "2026-08-25T16:56:56Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2225,7 +2349,7 @@
    "postedAt": "2026-07-29T16:18:33Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2236,7 +2360,7 @@
    "postedAt": "2026-08-18T16:25:11Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2247,7 +2371,7 @@
    "postedAt": "2026-09-04T17:13:43Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2258,7 +2382,7 @@
    "postedAt": "2026-06-25T17:33:45Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2269,7 +2393,7 @@
    "postedAt": "2026-06-04T17:18:59Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2292,7 +2416,7 @@
    "postedAt": "2026-08-14T16:22:04Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2303,7 +2427,7 @@
    "postedAt": "2026-08-14T16:21:23Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2314,7 +2438,7 @@
    "postedAt": "2026-07-28T23:21:50Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2325,7 +2449,7 @@
    "postedAt": "2026-08-27T15:14:22Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2336,7 +2460,7 @@
    "postedAt": "2026-08-11T21:49:08Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2347,7 +2471,7 @@
    "postedAt": "2026-09-30T18:35:41Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2358,7 +2482,7 @@
    "postedAt": "2026-08-14T17:49:35Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2369,7 +2493,7 @@
    "postedAt": "2026-08-26T18:15:09Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2392,7 +2516,7 @@
    "postedAt": "2026-08-18T03:23:12Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2403,7 +2527,7 @@
    "postedAt": "2026-09-15T01:07:19Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2414,7 +2538,7 @@
    "postedAt": "2026-07-01T17:04:20Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2425,7 +2549,7 @@
    "postedAt": "2026-06-17T21:28:40Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2436,7 +2560,7 @@
    "postedAt": "2026-10-01T22:55:43Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2447,7 +2571,7 @@
    "postedAt": "2026-07-19T06:31:00Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2470,7 +2594,7 @@
    "postedAt": "2026-07-29T16:45:00Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2493,7 +2617,7 @@
    "postedAt": "2026-07-19T06:31:02Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2516,7 +2640,7 @@
    "postedAt": "2026-06-03T22:25:23Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2527,7 +2651,7 @@
    "postedAt": "2026-08-26T22:35:05Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2550,7 +2674,7 @@
    "postedAt": "2026-08-26T22:35:07Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2561,7 +2685,7 @@
    "postedAt": "2026-05-27T19:03:51Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2584,7 +2708,7 @@
    "postedAt": "2026-10-22T16:15:44Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2595,7 +2719,7 @@
    "postedAt": "2026-10-22T16:15:41Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2618,7 +2742,7 @@
    "postedAt": "2026-07-19T06:31:02Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2641,7 +2765,7 @@
    "postedAt": "2026-07-28T15:58:05Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2664,7 +2788,7 @@
    "postedAt": "2026-06-18T21:26:13Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2675,7 +2799,7 @@
    "postedAt": "2026-06-01T20:50:35Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2710,7 +2834,7 @@
    "postedAt": "2026-05-28T19:46:49Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2733,7 +2857,7 @@
    "postedAt": "2026-07-19T06:31:03Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2756,7 +2880,7 @@
    "postedAt": "2026-10-22T16:15:46Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2767,7 +2891,7 @@
    "postedAt": "2026-10-22T16:15:50Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2778,7 +2902,7 @@
    "postedAt": "2026-07-29T16:31:31Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2789,7 +2913,7 @@
    "postedAt": "2026-08-11T21:49:09Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2800,7 +2924,7 @@
    "postedAt": "2026-06-04T17:18:58Z",
    "company": "SpaceX",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
@@ -2859,17 +2983,17 @@
    "postedAt": "2026-10-22T17:54:24Z",
    "company": "Baseten",
    "firstSeen": "2026-10-22T18:09:15Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true
   },
   {
    "id": "gh-stripe-8301253",
    "title": "Backend / API Engineer, Radar",
-   "location": "San Francisco, Seattle, New York",
+   "location": "San Francisco, Seattle",
    "url": "https://stripe.com/jobs/search?gh_jid=8301253",
    "company": "Stripe",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-10-19T19:15:39Z"
   },
@@ -2928,7 +3052,7 @@
    "url": "https://stripe.com/jobs/search?gh_jid=8197135",
    "company": "Stripe",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-09-14T21:21:04Z"
   },
@@ -2939,7 +3063,7 @@
    "url": "https://stripe.com/jobs/search?gh_jid=8128744",
    "company": "Stripe",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-08-31T22:22:27Z"
   },
@@ -2986,7 +3110,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/ae64d1d4-7b0a-4be4-8d77-7f5ce63849a7",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2025-03-09T23:39:59Z"
   },
@@ -2997,7 +3121,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/ddb5bc98-6116-49a2-802e-1c05398663f1",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2025-07-17T22:46:46Z"
   },
@@ -3020,7 +3144,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/75d7beac-0298-40fa-b206-2e0c0c08a64f",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-01-07T02:00:15Z"
   },
@@ -3031,7 +3155,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/1f7d7fda-5540-4205-890b-cdbf774f0814",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-02-23T20:22:25Z"
   },
@@ -3042,7 +3166,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/6e396eb7-acb3-436a-89ec-05e755c477f2",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-04-23T23:48:25Z"
   },
@@ -3053,7 +3177,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/3e925ab1-2089-4a79-989e-50479b546eda",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-08-10T20:38:17Z"
   },
@@ -3064,7 +3188,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/fb886b59-fdc3-4315-a9b3-c49808bcd2ce",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-08-11T21:51:26Z"
   },
@@ -3075,7 +3199,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/78028a72-2431-4373-aaec-d6e2c9a1cc7d",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-08-11T21:57:58Z"
   },
@@ -3097,7 +3221,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/7cb19a05-8e5b-44cf-b3e7-19949e2eff04",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-10-05T23:25:08Z"
   },
@@ -3108,7 +3232,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/14c4a663-0b1f-4c11-93ff-1359741ee456",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-10-05T23:30:18Z"
   },
@@ -3119,7 +3243,7 @@
    "url": "https://boards.greenhouse.io/andurilindustries/jobs/4672911007?gh_jid=4672911007",
    "company": "Anduril",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-04-15T16:17:41Z"
   },
@@ -3130,7 +3254,7 @@
    "url": "https://boards.greenhouse.io/andurilindustries/jobs/5009240007?gh_jid=5009240007",
    "company": "Anduril",
    "firstSeen": "2026-10-22T04:58:52Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-04-15T13:18:16Z"
   },
@@ -3163,7 +3287,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/84c1801c-1a65-49fb-aaaa-beeafd530e7e",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:10:00Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2024-03-28T21:00:55Z"
   },
@@ -3174,7 +3298,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/916e9d62-492a-4562-971f-3e97e3868392",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:10:00Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2025-10-09T18:05:02Z"
   },
@@ -3185,7 +3309,7 @@
    "url": "https://jobs.ashbyhq.com/baseten/fc6e5f2e-eb2d-4a6c-8a51-8422e8662bde",
    "company": "Baseten",
    "firstSeen": "2026-10-22T04:10:00Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2024-07-09T17:24:19Z"
   },
@@ -3208,7 +3332,7 @@
    "url": "https://boards.greenhouse.io/andurilindustries/jobs/5162263007?gh_jid=5162263007",
    "company": "Anduril",
    "firstSeen": "2026-10-22T04:10:00Z",
-   "lastSeen": "2026-11-29T21:26:57Z",
+   "lastSeen": "2026-12-01T04:10:50Z",
    "open": true,
    "postedAt": "2026-06-11T16:31:23Z"
   }
