@@ -1,8 +1,18 @@
 {
- "updatedAt": "2026-12-02T11:58:05Z",
+ "updatedAt": "2026-12-03T16:03:03Z",
  "backfilled": true,
  "errors": [],
  "leads": [
+  {
+   "name": "Talus Bio",
+   "stage": "funding",
+   "amount": "$14M",
+   "date": "2026-12-02T13:00:00Z",
+   "sourceTitle": "Seattle startup Talus Bio lands $14M for AI that targets floppy, hard-to-drug proteins",
+   "sourceUrl": "https://www.geekwire.com/2026/seattle-startup-talus-bio-lands-14m-for-ai-that-targets-floppy-hard-to-drug-proteins/",
+   "firstSeen": "2026-12-03T16:03:03Z",
+   "checkedAt": "2026-12-03T16:03:03Z"
+  },
   {
    "name": "Zin Boats",
    "stage": "funding",
@@ -2458,6 +2468,13 @@
  ],
  "unnamed": [
   {
+   "stage": "funding",
+   "amount": "$2M",
+   "date": "2026-12-02T21:54:14Z",
+   "sourceTitle": "Ex-AWS leaders raise $2M for Blunom, a Seattle-area startup aiming to rein in corporate AI",
+   "sourceUrl": "https://www.geekwire.com/2026/ex-aws-leaders-raise-2m-for-blunom-a-seattle-area-startup-aiming-to-rein-in-corporate-ai/"
+  },
+  {
    "stage": "Series A",
    "amount": "$20M",
    "date": "2026-11-20T16:28:29Z",
@@ -2869,13 +2886,6 @@
    "date": "2025-02-27T18:12:25Z",
    "sourceTitle": "Automating ‘science of war’: Exia Labs raises $2.5M to build AI for military operations",
    "sourceUrl": "https://www.geekwire.com/2025/automating-science-of-war-exia-labs-raises-2-5m-to-build-ai-for-military-operations/"
-  },
-  {
-   "stage": "funding",
-   "amount": "$10M",
-   "date": "2025-02-26T17:21:35Z",
-   "sourceTitle": "These colorful AI aliens could be your new virtual best friend as startup lands $10M to launch Tolan",
-   "sourceUrl": "https://www.geekwire.com/2025/these-colorful-ai-aliens-could-be-your-new-virtual-best-friend-as-startup-lands-10m-to-launch-tolan/"
   }
  ],
  "boards": {
