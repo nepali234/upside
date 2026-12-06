@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T21:27:58Z",
+ "updatedAt": "2026-12-06T21:28:31Z",
  "backfilled": true,
  "errors": [],
  "leads": [
@@ -1885,7 +1885,7 @@
    "sourceTitle": "Seattle startup raises $2M to make healthcare pricing data more transparent",
    "sourceUrl": "https://www.geekwire.com/2023/seattle-startup-raises-2m-to-help-to-make-healthcare-pricing-data-more-transparent/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Genemod",
@@ -1895,7 +1895,7 @@
    "sourceTitle": "Genemod lands $4.5M for life sciences data storage and collaboration platform",
    "sourceUrl": "https://www.geekwire.com/2023/genemod-lands-4-5m-for-life-sciences-data-storage-and-collaboration-platform/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "GoodShip",
@@ -1905,7 +1905,7 @@
    "sourceTitle": "Trucking analytics startup GoodShip raises $5M",
    "sourceUrl": "https://www.geekwire.com/2023/trucking-analytics-startup-goodship-raises-5m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Foundation",
@@ -1928,7 +1928,7 @@
    "sourceTitle": "Seattle VC fund Capria raises $100M to invest in ‘Global South’ startups",
    "sourceUrl": "https://www.geekwire.com/2023/seattle-based-vc-fund-raises-100m-to-invest-in-global-south-startups/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Avalanche Energy",
@@ -1938,7 +1938,7 @@
    "sourceTitle": "‘Desktop fusion’ startup Avalanche Energy lands $40M and logs new tech achievement",
    "sourceUrl": "https://www.geekwire.com/2023/desktop-fusion-startup-avalanche-energy-lands-40m-and-logs-new-tech-achievement/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Payscore",
@@ -1948,7 +1948,7 @@
    "sourceTitle": "Payscore, a startup that helps property managers and car dealerships verify income, raises $2.2M",
    "sourceUrl": "https://www.geekwire.com/2023/payscore-a-startup-that-helps-property-managers-and-car-dealerships-verify-income-raises-2-2m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "TipHaus",
@@ -1958,7 +1958,7 @@
    "sourceTitle": "TipHaus, which helps companies distribute tips, raises $3.5M and launches banking tool",
    "sourceUrl": "https://www.geekwire.com/2023/tiphaus-which-helps-companies-distribute-tips-raises-3-5m-and-launches-banking-tool/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Aiberry",
@@ -1968,7 +1968,7 @@
    "sourceTitle": "Seattle-area startup using AI for mental health screening tech raises $8M",
    "sourceUrl": "https://www.geekwire.com/2023/startup-developing-an-ai-powered-mental-health-screening-tool-lands-8m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Sentio",
@@ -1978,7 +1978,7 @@
    "sourceTitle": "Blockchain observability platform Sentio raises $6.4M",
    "sourceUrl": "https://www.geekwire.com/2023/blockchain-observability-platform-sentio-raises-6-4m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Kaito",
@@ -1988,7 +1988,7 @@
    "sourceTitle": "Google for crypto: Seattle search engine startup Kaito raises $5.3M",
    "sourceUrl": "https://www.geekwire.com/2023/google-for-crypto-seattle-search-engine-startup-kaito-raises-5-3m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Lightfox Games",
@@ -1998,7 +1998,7 @@
    "sourceTitle": "Lightfox, the Seattle-based mobile game developer behind ‘Knight’s Edge,’ raises $6M",
    "sourceUrl": "https://www.geekwire.com/2023/lightfox-the-seattle-based-mobile-game-developer-behind-knights-edge-raises-6m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Whalesync",
@@ -2008,7 +2008,7 @@
    "sourceTitle": "Whalesync, a Seattle startup syncing data between software apps, raises $1.8M",
    "sourceUrl": "https://www.geekwire.com/2023/whalesync-a-seattle-startup-syncing-data-between-software-apps-raises-1-8m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "SirionLabs",
@@ -2018,7 +2018,7 @@
    "sourceTitle": "Contract lifecycle management startup SirionLabs raises $25M",
    "sourceUrl": "https://www.geekwire.com/2023/contract-lifecycle-management-startup-sirionlabs-raises-25m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Keyplay",
@@ -2028,7 +2028,7 @@
    "sourceTitle": "Keyplay, a new Seattle startup led by veteran entrepreneur Adam Schoenfeld, raises $3M",
    "sourceUrl": "https://www.geekwire.com/2022/keyplay-a-new-seattle-startup-led-by-veteran-entrepreneur-adam-schoenfeld-raises-3m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Bonum Therapeutics",
@@ -2038,7 +2038,7 @@
    "sourceTitle": "Seattle biotech startup born out of a Roche buyout lands $93M to advance therapies",
    "sourceUrl": "https://www.geekwire.com/2022/bonum-therapeutics-raises-93m-to-advance-tech-platform-retained-after-roche-buyout/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Spiral",
@@ -2061,7 +2061,7 @@
    "sourceTitle": "Needl, a YC startup based in Seattle, raises $2.5M to build ‘a search bar for your entire life’",
    "sourceUrl": "https://www.geekwire.com/2022/needl-a-yc-startup-based-in-seattle-raises-2-5m-to-build-a-search-bar-for-your-entire-life/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Lithos",
@@ -2071,7 +2071,7 @@
    "sourceTitle": "Lithos, a Seattle agtech startup that uses basalt rocks to help farmers remove carbon, lands $6.3M",
    "sourceUrl": "https://www.geekwire.com/2022/carbon-removal-company-lithos-lands-6-3m-for-ag-focused-climate-tech/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Xembly",
@@ -2081,7 +2081,7 @@
    "sourceTitle": "Seattle startup Xembly raises $15M for AI ‘chief of staff’ that automates tedious conversational tasks",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-xembly-raises-15m-for-ai-chief-of-staff-that-automates-tedious-conversational-tasks/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "QorusDocs",
@@ -2091,7 +2091,7 @@
    "sourceTitle": "QorusDocs, which helps companies create and manage sales proposals, raises $10M",
    "sourceUrl": "https://www.geekwire.com/2022/qorusdocs-which-helps-companies-create-and-manage-sales-proposals-raises-10m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Cheq",
@@ -2101,7 +2101,7 @@
    "sourceTitle": "Seattle-area startup Cheq lands $8M for mobile ordering platform used in stadiums, restaurants",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-mobile-ordering-platform/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Spot",
@@ -2111,7 +2111,7 @@
    "sourceTitle": "Spot, a Seattle metaverse startup for hybrid workforces, raises $5.5M",
    "sourceUrl": "https://www.geekwire.com/2022/spot-a-seattle-metaverse-startup-for-hybrid-workforces-raises-5-5m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Taqtile",
@@ -2121,7 +2121,7 @@
    "sourceTitle": "Taqtile, a Seattle startup that sells AR-enabled job training tech, raises $5M",
    "sourceUrl": "https://www.geekwire.com/2022/taqtile-raises-5m-a-startup-that-sells-ar-enabled-job-training-tech/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "98point6",
@@ -2131,7 +2131,7 @@
    "sourceTitle": "Telehealth startup 98point6 raises $20M, inks deal with health system to license tech",
    "sourceUrl": "https://www.geekwire.com/2022/telehealth-startup-98point6-raises-20m-inks-deal-with-health-system-to-license-tech/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Alongside",
@@ -2141,7 +2141,7 @@
    "sourceTitle": "Seattle mental health startup Alongside raises $5.5M, aims to test app with schools",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-mental-health-startup-alongside-raises-5-5m-aims-to-test-app-with-schools/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Nortis",
@@ -2151,7 +2151,7 @@
    "sourceTitle": "Nortis, a Seattle-based startup developing ‘organ-on-a-chip’ tech, raises cash",
    "sourceUrl": "https://www.geekwire.com/2022/nortis-a-seattle-based-startup-developing-organ-on-a-chip-tech-raises-cash/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "HDT Bio",
@@ -2161,7 +2161,7 @@
    "sourceTitle": "Seattle startup HDT Bio lands $1.8M U.S. Army grant to develop nasal spray against viruses",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-hdt-bio-lands-1-8m-u-s-army-grant-to-develop-nasal-spray-against-viruses/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "SEngine Precision Medicine",
@@ -2171,7 +2171,7 @@
    "sourceTitle": "Fred Hutch spinout lands $10M for precision test to guide cancer treatment, develop drugs",
    "sourceUrl": "https://www.geekwire.com/2022/fred-hutch-spinout-lands-10m-for-precision-test-to-guide-cancer-treatment-develop-drugs/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Ozette",
@@ -2181,7 +2181,7 @@
    "sourceTitle": "Seattle biotech startup Ozette lands $26M from Microsoft, Madrona, others to analyze immune cells",
    "sourceUrl": "https://www.geekwire.com/2022/madrona-backed-biotech-startup-ozette-lands-26-million-for-immune-cell-tech/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Uplevel",
@@ -2191,7 +2191,7 @@
    "sourceTitle": "Uplevel, a Seattle startup that measures engineer productivity, raises $20M",
    "sourceUrl": "https://www.geekwire.com/2022/uplevel-a-seattle-startup-that-measures-engineer-productivity-raises-20m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Major League Cricket",
@@ -2201,7 +2201,7 @@
    "sourceTitle": "Major League Cricket secures $120M funding from Microsoft CEO and others to launch in U.S.",
    "sourceUrl": "https://www.geekwire.com/2022/major-league-cricket-secures-120m-funding-from-microsoft-ceo-and-others-to-launch-in-u-s/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Arrived Homes",
@@ -2211,7 +2211,7 @@
    "sourceTitle": "Rental property investment startup Arrived Homes raises $25M to fund further expansion",
    "sourceUrl": "https://www.geekwire.com/2022/rental-property-investment-startup-arrived-homes-raises-25m-to-fund-further-expansion/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Flying Fish",
@@ -2221,7 +2221,7 @@
    "sourceTitle": "Flying Fish raises $70M fund and will cast net beyond Seattle to back more AI/ML startups",
    "sourceUrl": "https://www.geekwire.com/2022/flying-fish-raises-70m-fund-and-will-cast-net-beyond-seattle-to-back-more-ai-ml-startups/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Tignis",
@@ -2231,7 +2231,7 @@
    "sourceTitle": "Seattle startup Tignis raises $7.2M to fuel use of AI process control in semiconductor manufacturing",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-tignis-raises-7-2m-to-fuel-use-of-ai-process-control-in-semiconductor-manufacturing/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Heard",
@@ -2254,7 +2254,7 @@
    "sourceTitle": "Edge Delta raises $63M to help companies analyze observability data ‘at its source’",
    "sourceUrl": "https://www.geekwire.com/2022/edge-delta-lands-63m-to-help-companies-analyze-observability-data-at-its-source/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Possible Finance",
@@ -2277,7 +2277,7 @@
    "sourceTitle": "Seattle startup ModusBox raises $7.5M to meet demand for its financial services integration tech",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-modusbox-raises-7-5m-to-meet-demand-for-its-financial-services-integration-tech/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Indicio",
@@ -2287,7 +2287,7 @@
    "sourceTitle": "Indicio lands $3.5M to help companies verify digital credentials using blockchain tech",
    "sourceUrl": "https://www.geekwire.com/2022/indicio-lands-3-5m-to-help-companies-verify-digital-credentials-using-blockchain-tech/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Formations",
@@ -2297,7 +2297,7 @@
    "sourceTitle": "Funding news: Fintech startup for freelancers lands $8M; electric car data platform raises $4.5M",
    "sourceUrl": "https://www.geekwire.com/2022/funding-news-fintech-startup-for-freelancers-lands-8m-electric-car-data-platform-raises-4-5m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Teal",
@@ -2307,7 +2307,7 @@
    "sourceTitle": "Seattle IoT networking startup Teal lands $10.8M",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-area-iot-startup-teal-lands-10-8m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Affini-T Therapeutics",
@@ -2317,7 +2317,7 @@
    "sourceTitle": "Fred Hutch spinout Affini-T Therapeutics lands $175M for cell therapies to treat solid tumors",
    "sourceUrl": "https://www.geekwire.com/2022/affini-t-therapeutics-land-175m-to-advance-therapies-to-treat-solid-tumors/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Doxo",
@@ -2327,7 +2327,7 @@
    "sourceTitle": "Bill pay software startup Doxo lands $18.5M",
    "sourceUrl": "https://www.geekwire.com/2022/bill-pay-software-startup-doxo-lands-18-5m/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Swiftly",
@@ -2337,7 +2337,7 @@
    "sourceTitle": "Seattle startup Swiftly lands $100M to help grocers fend off Amazon and other e-commerce players",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-swiftly-lands-100m-to-help-grocers-fend-off-amazon-and-other-e-commerce-players/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Showdigs",
@@ -2347,7 +2347,7 @@
    "sourceTitle": "Real estate startup Showdigs raises $7.4M as it looks to grow team and expand across U.S.",
    "sourceUrl": "https://www.geekwire.com/2022/real-estate-startup-showdigs-raises-7-4m-as-it-looks-to-grow-team-and-expand-across-u-s/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Kevala",
@@ -2357,7 +2357,7 @@
    "sourceTitle": "Kevala lands $12.1M to address worker shortages for healthcare companies",
    "sourceUrl": "https://www.geekwire.com/2022/kevala-lands-12-1m-to-address-worker-shortages-for-healthcare-companies/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Logixboard",
@@ -2367,7 +2367,7 @@
    "sourceTitle": "Logixboard lands $32M as supply chain chaos drives demand for freight forwarding software",
    "sourceUrl": "https://www.geekwire.com/2022/logixboard-lands-32m-as-supply-chain-chaos-drives-demand-for-freight-forwarding-software/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Atlas Health",
@@ -2377,7 +2377,7 @@
    "sourceTitle": "Seattle startup Atlas Health raises $40M to connect health systems with philanthropic aid for patients",
    "sourceUrl": "https://www.geekwire.com/2022/seattle-startup-atlas-health-raises-40m-to-help-healthcare-customers-find-philanthropic-aid-for-patients/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Bateau",
@@ -2387,7 +2387,7 @@
    "sourceTitle": "Bateau lands $4M for software used by senior living companies",
    "sourceUrl": "https://www.geekwire.com/2022/bateau-lands-4m-for-software-used-by-senior-living-companies/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "BirchAI",
@@ -2397,7 +2397,7 @@
    "sourceTitle": "AI2 spinout BirchAI lands $3.1M for healthcare customer support platform",
    "sourceUrl": "https://www.geekwire.com/2022/ai2-spinout-birchai-lands-3-1m-for-healthcare-customer-support-platform/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Highspot",
@@ -2407,7 +2407,7 @@
    "sourceTitle": "Highspot raises $248M at $3.5B valuation as demand rises for software that helps salespeople",
    "sourceUrl": "https://www.geekwire.com/2022/highspot-raises-248m-at-3-5b-valuation-as-demand-rises-for-software-that-helps-salespeople/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Pendulum",
@@ -2430,7 +2430,7 @@
    "sourceTitle": "Good Therapeutics lands $8M to develop protein drugs that work only where needed in the body",
    "sourceUrl": "https://www.geekwire.com/2021/good-therapeutics-lands-8m-to-develop-protein-drugs-that-work-only-where-needed-in-the-body/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Rec Room",
@@ -2440,7 +2440,7 @@
    "sourceTitle": "Seattle VR startup Rec Room raises $145M, reaches $3.5B valuation",
    "sourceUrl": "https://www.geekwire.com/2021/seattle-vr-startup-rec-room-hits-3-5b-valuation-with-new-145m-round/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Tasso",
@@ -2450,7 +2450,7 @@
    "sourceTitle": "Seattle startup Tasso lands $100M for self-administered blood collection devices",
    "sourceUrl": "https://www.geekwire.com/2021/seattle-startup-tasso-lands-100m-for-self-administered-blood-collection-devices/",
    "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   {
    "name": "Level",
@@ -2890,16 +2890,16 @@
  ],
  "boards": {
   "Overland AI": {
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Watchtower Labs": {
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Exia Labs": {
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Worldscape.ai": {
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "EdgeRunner AI": {
    "board": "ashby",
@@ -2914,49 +2914,49 @@
    "checkedAt": "2026-11-28T21:16:53Z"
   },
   "ElastixAI": {
-   "checkedAt": "2026-11-28T21:16:53Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Edera": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Tensor9": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Hyphen AI": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "logcat.ai": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Devplan": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Ridge AI": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Thira": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Tektonic AI": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Pay-i": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "AZX": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Bayou Energy": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Clearly AI": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "Staris": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   },
   "StepSecurity": {
-   "checkedAt": "2026-11-29T21:26:51Z"
+   "checkedAt": "2026-12-06T21:28:31Z"
   }
  }
 }
