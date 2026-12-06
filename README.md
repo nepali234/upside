@@ -22,13 +22,15 @@ No AI, no servers, no accounts. It runs free on GitHub Actions and GitHub Pages.
 5. It commits the file. GitHub Pages republishes the site a minute later.
 
 **On the page (you)**
-- **Today's bets:** your daily quota of roles to apply to. The set cycles through three kinds of bet: a **middle** bet (growth-stage company, past the risky years, still has upside), a **wild** bet (startup) and a **safe** bet (big, stable company). 1 a day gets a middle bet, 2 gets middle + wild, 3 gets one of each. Every pick comes from a different company and sector. Freshly seeded startups come first, then the freshest roles. Tap **✓ I applied** or **not for me**.
+- **Today's bets:** your daily quota of roles to apply to, taken only from **early companies** (pre-seed to Series C) and ranked by **upside score**. Every pick comes from a different company and, where possible, a different sector. Tap **✓ I applied** or **not for me**.
+- **Upside score:** stage (pre-seed/seed 4, Series A 3, B 2, C 1, early but stage unknown 1) + fresh money (+2 if the last round was within 12 months, +1 within 24) + your thesis (+1 for AI infrastructure, defense, energy). A job adds +2 if posted in the last 3 days, +1 this week. Each card shows why, e.g. "Series B · raised Feb 2026 · your thesis".
+- **Early bets / Everything else:** the list opens on early companies. Late-stage (Series D and up, public, acquired, or valued in the billions), big tech, and feed finds we know nothing about sit under **Everything else** and never appear in today's bets.
 - **Seed Finder (`discover.py`):** every morning it reads funding news (GeekWire's funding and seed-round feeds, set in `news` in `companies.json`), keeps Seattle-area private companies that just raised any round before going public (pre-seed, seed, Series A, B, C and later), and looks for each one's job board on Greenhouse, Ashby and Lever. Boards it finds are read like any watchlist company, so their roles show up on their own. Results go to `docs/leads.json`. The first run reads about 40 pages of each feed to catch up on older rounds.
 - **Recently funded startups:** its own section right under Today's bets, for pre-IPO stock. It lists every new open role at a recently funded private company (it ignores the list filters, so none get missed), each with **copy note**. Below that, **Email them** lists every funded company with no open posting here, newest funding first: no posting doesn't mean no hiring, so email them directly. Each card has the round, the careers page, the funding story (**news ↗**, which usually names the founders), **copy note** (your outreach note, filled in for that company) and **mark reached** to track who you've emailed. Views: not contacted (the default), all, found in news. Funding stories where the company's name couldn't be read are listed at the bottom so you can check them by hand.
 - **Streak:** days in a row you hit your quota. Use **−** and **+** to change the quota (1–10).
 - **Spread:** where your bets have gone by sector, with a warning if more than half land in one.
 - **The list:** every open role, spread out so no company floods it: each company's newest role first, then everyone's second role, and so on, with freshly seeded startups first in each round. Every role shows; nothing is folded away. Roles posted in the last 3 days are tagged **just posted**. Mark each one by circling **applied**, **interview** or **skip**, and tap again to clear it.
-- **Filters:** status tabs, sector chips, search, **posted within** (3 days, week, month, any time; any time by default, so every open role shows) and **kind of bet** (safe, middle, wild, new finds, fresh seed). Roles you applied to always stay visible. The tab counts follow the filters.
+- **Filters:** status tabs, sector chips, search, **posted within** (3 days, week, month, any time; any time by default, so every open role shows) and **stage** (pre-seed & seed, Series A, B, C, unknown; Early bets only). Roles you applied to always stay visible. The tab counts follow the filters.
 - **Add a role you found yourself**, for anything spotted elsewhere.
 - **Back up or move your progress:** export and import your marks as a JSON file.
 - **The watchlist:** one card per company, with why it's a bet and a link to its careers page.
@@ -137,7 +139,9 @@ tests/test_discover.py Seed Finder tests with fake news feeds and fake boards
   "companies": [{
     "name": "Baseten",                 // display name; also the join key used by jobs.json "company"
     "category": "AI infrastructure",   // sector, used for colors, chips and the diversity rule
-    "tier": "middle",                  // "safe" (big, stable), "middle" (growth-stage) or "wild" (startup); defaults by category
+    "stage": "B",                      // "pre-seed", "seed", "A", "B", "C" or "late" (Series D+, public, acquired, valued in the billions)
+    "raised": "2026-02",               // month of the latest round (YYYY-MM or YYYY); fresher money scores higher
+    "tier": "middle",                  // legacy; only "safe" still matters (treated as late when no stage is set)
     "hq": "San Francisco, CA",
     "why": "One plain sentence on why it's a bet.",
     "careersUrl": "https://...",       // must be https; shown on the watchlist card
@@ -191,7 +195,7 @@ Posting-date sources: Greenhouse `first_published`, Lever `createdAt` (epoch ms)
 
 ### Page logic (`docs/index.html`)
 
-- **Today's picks** (`choosePicks`): the pool is open roles still at `new`, sorted by seed band (`seedRank`: seeded ≤2 years, ≤5 years, other), then by freshness band (posted ≤3 days, ≤7, ≤21, older or unknown) and then by a hash of the date plus the job id, so picks are stable through the day and change daily. Three passes fill the quota: first a strict pass (a new sector per pick, one safe bet, the rest wild), then one that relaxes the safe/wild split, then one that relaxes sectors. A company is never picked twice in a day.
+- **Today's picks** (`choosePicks`): the pool is open roles still at `new` at early companies (`isEarlyJob`: `roundOf` reads `stage`/`raised` from companies.json, or the Seed Finder's newer funding story; an unnamed-stage round of $100M+ counts as late). It is sorted by upside score (`jobPts`) and then by a hash of the date plus the job id, so picks are stable through the day and change daily. Two passes fill the quota: first a new sector per pick, then any sector. A company is never picked twice in a day.
 - **Recently funded section** (`renderSeeded`): roles are open, still `new`, at companies where `isSeeded()` is true (funding dated within 5 years, any private stage), ignoring `filtered()`. **Email them** is the same companies minus those with an open role. Its buttons use the same `setStatus` as Today's bets.
 - **Visibility:** closed postings are hidden unless the owner marked them applied or interviewing (`isVisible`).
 - **Sorting** (`spreadOut`): jobs are ranked within their company by `postedAt` (or `firstSeen`), newest first, then listed round by round: every company's 1st role, then every 2nd, and so on, seeded startups first within a round. With no search typed, roles past `PER_COMPANY` fold behind a **+ N more** button; `ui.open` remembers which companies are unfolded.

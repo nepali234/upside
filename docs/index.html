@@ -256,12 +256,12 @@ details.box[open] summary::before { content: "– "; }
     <div class="note">software roles · greater seattle</div>
     <h1>Upside Radar</h1>
     <svg class="underline" viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 3, 110 10, 170 6 S 235 4, 257 7" filter="url(#rough2)"/></svg>
-    <p class="sub">Roles in the Greater Seattle Area at companies with real upside, plus a few safe bets. Checked every morning. Place a few bets a day.</p>
+    <p class="sub">Software roles in the Greater Seattle Area at early companies (pre-seed to Series C), ranked by upside. Checked every morning. Place a few bets a day.</p>
     <div class="stats" aria-live="polite">
       <div class="stat"><b id="s-new">–</b><span>to review</span></div>
       <div class="stat"><b id="s-applied">–</b><span>applied</span></div>
       <div class="stat"><b id="s-int">–</b><span>interviewing</span></div>
-      <div class="stat"><b id="s-cos">–</b><span>companies</span></div>
+      <div class="stat"><b id="s-cos">–</b><span>early companies</span></div>
       <div class="checked" id="checked"></div>
     </div>
   </header>
@@ -286,7 +286,7 @@ details.box[open] summary::before { content: "– "; }
     <div class="seeded-head">
       <div class="note">pre-IPO · hiring with fresh money</div>
       <h2 id="seeded-h">Recently funded startups</h2>
-      <p>Private Seattle-area companies that raised money in the last 5 years, from pre-seed to Series C and later, and haven't gone public: their stock can still grow, and they're hiring with the new cash. New ones are found in funding news every morning. Open roles come first; everyone else is in <b>Email them</b>.</p>
+      <p>Private Seattle-area companies that raised money in the last 5 years, from pre-seed to Series C, and haven't gone public: their stock can still grow, and they're hiring with the new cash. New ones are found in funding news every morning. Open roles come first; everyone else is in <b>Email them</b>.</p>
     </div>
     <div class="seed-sub" id="seed-roles-h"></div>
     <div class="seed-roles" id="seed-roles"></div>
@@ -309,6 +309,7 @@ details.box[open] summary::before { content: "– "; }
   </section>
 
   <section class="controls" aria-label="Filters">
+    <div class="tabs" id="views" role="group" aria-label="Which companies"></div>
     <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
     <div class="cats" id="cats" role="group" aria-label="Sector"></div>
     <div class="row">
@@ -316,7 +317,7 @@ details.box[open] summary::before { content: "– "; }
     </div>
     <div class="row">
       <div class="cats" id="posted" role="group" aria-label="Posted within"></div>
-      <div class="cats" id="tiers" role="group" aria-label="Kind of bet"></div>
+      <div class="cats" id="tiers" role="group" aria-label="Stage"></div>
     </div>
   </section>
 
@@ -379,7 +380,7 @@ let boardJobs = [], companies = [], backers = {}, updatedAt = null, boardErrors 
 let leadCos = [], unnamedLeads = [];
 // "Posted within" narrows the list when asked; by default every open role shows.
 const POSTED = [["3", "3 days"], ["7", "week"], ["30", "month"], ["all", "any time"]];
-const ui = { tab: store.ui.tab || "new", cats: new Set(), tiers: new Set(store.ui.tiers || []), q: "", open: new Set(),
+const ui = { tab: store.ui.tab || "new", cats: new Set(), view: store.ui.view === "other" ? "other" : "early", stages: new Set(store.ui.stages || []), q: "", open: new Set(),
   posted: POSTED.some(([k]) => k === store.ui.posted) ? store.ui.posted : "all" };
 
 const $ = (id) => document.getElementById(id);
@@ -391,12 +392,8 @@ const companyOf = (name) => companies.find(c => c.name === name) || leadCos.find
 const WIDER = "Wider net";
 const catOf = (name) => companyOf(name).category || WIDER;
 const catColor = (c) => CAT_COLORS[c] || "var(--c-other)";
-const tierOf = (name) => { const c = companyOf(name); return !c.name ? "found" : c.tier || (c.category === "Big tech" ? "safe" : "wild"); };
-const TIER_LABEL = { safe: "safe bet", middle: "middle bet", wild: "wild bet", found: "new find" };
-// Three kinds of bet: safe (big, stable), middle (growth-stage: past the risky years, still has upside),
-// wild (startups). New finds from the feeds are mostly small companies, so they count as wild.
-const betOf = (name) => { const t = tierOf(name); return t === "found" ? "wild" : t; };
-const TIER_FILTERS = [["safe", "safe"], ["middle", "middle"], ["wild", "wild"], ["found", "new finds"], ["seeded", "recently funded"]];
+const STAGE_FILTERS = [["seed", "pre-seed & seed"], ["A", "Series A"], ["B", "Series B"], ["C", "Series C"], ["unknown", "stage unknown"]];
+const VIEWS = [["early", "Early bets"], ["other", "Everything else"]];
 // ---------- Fresh seed money: startups that raised a seed or pre-seed round recently ----------
 // "seed": {"round": "$15M seed", "date": "2026-05"} in companies.json. Recent seed money means
 // the company is early (equity has room to grow) and is hiring with the new cash.
@@ -410,12 +407,69 @@ const seedMonths = (name) => {
 // 0 = seeded in the last 2 years, 1 = in the last 5, 2 = not a recent seed.
 const seedRank = (name) => { const m = seedMonths(name); return m === null ? 2 : m <= 24 ? 0 : m <= SEED_YEARS * 12 ? 1 : 2; };
 const isSeeded = (name) => seedRank(name) < 2;
-const betLabel = (name) => isSeeded(name) ? "pre-IPO bet" : TIER_LABEL[tierOf(name)];
-const seedTag = (name) => {
-  if (!isSeeded(name)) return "";
-  const s = seedOf(name), y = String(s.date).slice(0, 4);
-  return `<span class="seed" title="Raised money recently and still private: hiring, and the stock can still grow">fresh funding · ${esc(s.round)}, ${esc(y)}</span>`;
+// ---------- Upside: only early companies, ranked by how much room the stock has to grow ----------
+// Early = pre-seed through Series C. "late" (Series D and up, public, acquired, or valued in the billions)
+// goes to Everything else, as do companies a feed found that we know nothing about. The stage comes from
+// "stage"/"raised" in companies.json, or from the funding news the Seed Finder read (leads.json) when that
+// story is newer.
+const STAGE_POINTS = { "pre-seed": 4, seed: 4, A: 3, B: 2, C: 1 };
+const STAGE_LABEL = { "pre-seed": "pre-seed", seed: "seed", A: "Series A", B: "Series B", C: "Series C", late: "late stage" };
+const THESIS = new Set(["AI infrastructure", "Defense", "Energy"]);  // picks and shovels for AI, defense, energy
+const BIG_ROUND = 100e6;  // a round this big with no stage named is almost always late stage
+let leadByName = {};
+function normStage(s) {
+  const t = String(s || "").trim().toLowerCase();
+  if (!t) return null;
+  if (/pre-?seed/.test(t)) return "pre-seed";
+  if (/\bseed\b/.test(t)) return "seed";
+  const m = t.match(/^(?:series\s+)?([a-z])$/) || t.match(/\bseries\s+([a-z])\b/);
+  if (m) return "abc".includes(m[1]) ? m[1].toUpperCase() : "late";
+  return t === "late" ? "late" : null;
+}
+const moneyOf = (s) => { const m = String(s || "").match(/\$\s*([\d.]+)\s*([mb])/i); return m ? parseFloat(m[1]) * (m[2].toLowerCase() === "b" ? 1e9 : 1e6) : 0; };
+const monthsSince = (d) => { const [y, m] = String(d || "").split("-").map(Number); if (!y) return null; const now = new Date(); return (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - (m || 6)); };
+const fmtMonth = (d) => { const [y, m] = String(d || "").split("-").map(Number); return !y ? "" : m ? new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : String(y); };
+// The company's latest known round: { stage, date }.
+function roundOf(name) {
+  const c = companyOf(name);
+  let stage = normStage(c.stage) || (c.seed ? normStage(c.seed.round) : null);
+  let date = c.raised || (c.seed && c.seed.date) || null;
+  const l = leadByName[normName(name)];
+  const ld = l ? String(l.date || "").slice(0, 7) : "";
+  if (ld && stage !== "late" && (!date || ld > String(date))) {
+    stage = normStage(l.stage) || (moneyOf(l.amount) >= BIG_ROUND ? "late" : stage);
+    date = ld;
+  }
+  return { stage, date };
+}
+function earlyState(name) {
+  const c = companyOf(name), r = roundOf(name);
+  if (r.stage === "late") return "late";
+  if (r.stage || c.lead) return "early";
+  if (c.name) return c.tier === "safe" || c.category === "Big tech" ? "late" : "early";
+  return "unverified";
+}
+const isEarly = (name) => earlyState(name) === "early";
+const isEarlyJob = (j) => j.manual || isEarly(j.company);  // roles you add yourself always count
+// Upside score: earlier stage (4 seed .. 1 Series C), fresher money (+2 within a year, +1 within two)
+// and your thesis (+1). Jobs add +2 for posted in the last 3 days, +1 for this week.
+function upsideOf(name) {
+  const r = roundOf(name);
+  let pts = STAGE_POINTS[r.stage] ?? (isEarly(name) ? 1 : 0);
+  const why = [r.stage ? STAGE_LABEL[r.stage] : "stage unknown"];
+  const m = monthsSince(r.date);
+  if (m !== null && m <= 24) { pts += m <= 12 ? 2 : 1; why.push(`raised ${fmtMonth(r.date)}`); }
+  if (THESIS.has(catOf(name))) { pts += 1; why.push("your thesis"); }
+  return { pts, why: why.join(" · ") };
+}
+const jobPts = (j) => upsideOf(j.company).pts + [2, 1, 0, 0][freshRank(j)];
+const upsideTag = (name) => {
+  if (!isEarly(name)) return "";
+  const u = upsideOf(name);
+  return `<span class="seed" title="Upside ${u.pts}: earlier stage, fresher money and your thesis score higher">${esc(u.why)}</span>`;
 };
+const stageKey = (name) => { const s = roundOf(name).stage; return s === "pre-seed" ? "seed" : s || "unknown"; };
+const betLabel = (name) => isEarly(name) ? `${STAGE_LABEL[roundOf(name).stage] || "early"} bet` : "late-stage";
 // Same idea as norm_name() in scraper.py: "WhatNot" and "Whatnot, Inc." are one company.
 const normName = (n) => String(n || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/^the |\b(inc|llc|corp|corporation|company|co)\b/g, " ").split(/\s+/).filter(Boolean).join(" ");
 const backerOf = (name) => { const k = normName(name); const hit = Object.keys(backers).find(b => normName(b) === k); return hit ? backers[hit] : ""; };
@@ -461,7 +515,7 @@ function setStatus(id, status) {
   saveStore(); renderAll();
 }
 
-// ---------- Daily bets: fixed number, barbell, spread across sectors ----------
+// ---------- Daily bets: fixed number, highest upside first, spread across companies and sectors ----------
 const dayKey = (d) => { const x = new Date(d); return isNaN(x) ? null : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
 const todayKey = () => dayKey(new Date());
 // A bet counts on the day you first applied, and only while it is still marked applied/interviewing.
@@ -471,22 +525,16 @@ function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 function choosePicks(jobs, n, placedToday) {
   if (n <= 0) return [];
   const day = todayKey();
-  // Freshly seeded startups first, then freshest (posted in the last 3 days, then this week...),
-  // shuffled daily within each band. The middle/wild/safe plan and one-per-sector rule still apply.
-  const pool = jobs.filter(j => j.status === "new" && j.open !== false)
-    .sort((a, b) => seedRank(a.company) - seedRank(b.company) || freshRank(a) - freshRank(b) || hash(day + a.id) - hash(day + b.id));
-  // The day's plan cycles middle, wild, safe: 1 a day = middle, 2 = middle + wild, 3 = one of each.
-  // Bets already placed today use up their slot.
-  const plan = Array.from({ length: n + placedToday.length }, (_, i) => ["middle", "wild", "safe"][i % 3]);
-  placedToday.forEach(j => { const i = plan.indexOf(betOf(j.company)); if (i >= 0) plan.splice(i, 1); else plan.pop(); });
+  // Early companies only, highest upside first, shuffled daily among equal scores.
+  const pool = jobs.filter(j => j.status === "new" && j.open !== false && isEarlyJob(j))
+    .sort((a, b) => jobPts(b) - jobPts(a) || hash(day + a.id) - hash(day + b.id));
   const usedCo = new Set(placedToday.map(j => j.company));
   const usedCat = new Set(placedToday.map(j => catOf(j.company)));
   const out = [];
-  const take = (want, strictCat) => pool.find(j => !out.includes(j) && !usedCo.has(j.company)
-    && (!want || betOf(j.company) === want) && (!strictCat || !usedCat.has(catOf(j.company))));
-  for (const want of plan.slice(0, n)) {
-    // Best: the right kind of bet from a new sector. Then any sector. Then any kind.
-    const j = take(want, true) || take(want, false) || take(null, true) || take(null, false);
+  const take = (strictCat) => pool.find(j => !out.includes(j) && !usedCo.has(j.company) && (!strictCat || !usedCat.has(catOf(j.company))));
+  for (let i = 0; i < n; i++) {
+    // Best: a new company in a new sector. Then a new company in any sector. Never the same company twice a day.
+    const j = take(true) || take(false);
     if (!j) break;
     out.push(j); usedCo.add(j.company); usedCat.add(catOf(j.company));
   }
@@ -514,11 +562,10 @@ function renderToday(jobs) {
 
   const picks = choosePicks(jobs, Math.max(0, target - done), placedToday);
   const card = (j, isDone) => {
-    const tier = tierOf(j.company);
     return `<article class="pick sk soft ${isDone ? "done" : ""}">
-      <span class="tier ${tier}">${betLabel(j.company)} · ${esc(catOf(j.company).toLowerCase())}</span>
+      <span class="tier">${esc(betLabel(j.company))} · ${esc(catOf(j.company).toLowerCase())}</span>
       ${coLine(j.company)}
-      ${seedTag(j.company)}
+      ${upsideTag(j.company)}
       ${backedTag(j.company)}
       ${freshRank(j) === 0 ? postedTag(j) : ""}
       <a class="t" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>
@@ -533,12 +580,13 @@ function renderToday(jobs) {
   $("picks").innerHTML = html;
 
   const placed = jobs.filter(j => placedDay(j));
-  if (!placed.length) { $("spread").innerHTML = `<span>Each day mixes a middle bet, a wild bet and a safe bet, every pick from a different company and sector, recently funded startups first.</span>`; return; }
-  const byCat = {}, byTier = { safe: 0, middle: 0, wild: 0 };
-  placed.forEach(j => { const c = catOf(j.company); byCat[c] = (byCat[c] || 0) + 1; byTier[betOf(j.company)]++; });
+  if (!placed.length) { $("spread").innerHTML = `<span>Each day's picks are the highest-upside roles at early companies (pre-seed to Series C), every pick from a different company and, where possible, a different sector.</span>`; return; }
+  const byCat = {};
+  placed.forEach(j => { const c = catOf(j.company); byCat[c] = (byCat[c] || 0) + 1; });
+  const early = placed.filter(isEarlyJob).length;
   const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
   const heavy = placed.length >= 4 && top[0][1] / placed.length > 0.5;
-  $("spread").innerHTML = `<span><b style="color:var(--ink)">${placed.length}</b> bets placed: ${byTier.wild} wild, ${byTier.middle} middle, ${byTier.safe} safe</span>` +
+  $("spread").innerHTML = `<span><b style="color:var(--ink)">${placed.length}</b> bets placed, ${early} at early companies</span>` +
     top.map(([c, n]) => `<span class="lbl"><span class="dot" style="background:${catColor(c)}"></span>${esc(c)} ${n}</span>`).join("") +
     (heavy ? `<span class="warn">over half your bets are in ${esc(top[0][0])}. spread out.</span>` : "");
 }
@@ -548,11 +596,11 @@ function renderToday(jobs) {
 const isVisible = (j) => j.open !== false || PLACED.includes(j.status);
 
 function renderStats(jobs) {
-  const by = (s) => jobs.filter(j => j.status === s && (s !== "new" || j.open !== false)).length;
+  const by = (s) => jobs.filter(j => j.status === s && (s !== "new" || (j.open !== false && isEarlyJob(j)))).length;
   $("s-new").textContent = by("new");
   $("s-applied").textContent = by("applied");
   $("s-int").textContent = by("interviewing");
-  $("s-cos").textContent = companies.length;
+  $("s-cos").textContent = companies.filter(c => isEarly(c.name)).length + leadCos.filter(c => isEarly(c.name)).length;
   let t = updatedAt ? `checked ${fmtDate(updatedAt)}` : "";
   if (boardErrors.length) t += ` · ${boardErrors.length} board${boardErrors.length > 1 ? "s" : ""} unreachable`;
   $("checked").textContent = t;
@@ -566,7 +614,8 @@ function filtered(jobs) {
     .filter(isVisible)
     .filter(j => !ui.cats.size || ui.cats.has(catOf(j.company)))
     .filter(j => !q || (j.title + " " + j.company).toLowerCase().includes(q))
-    .filter(j => !ui.tiers.size || ui.tiers.has(tierOf(j.company)) || (ui.tiers.has("seeded") && isSeeded(j.company)))
+    .filter(j => (ui.view === "early") === Boolean(isEarlyJob(j)))
+    .filter(j => ui.view !== "early" || !ui.stages.size || ui.stages.has(stageKey(j.company)))
     // Recent first. Roles you've applied to stay visible however old, so your history never vanishes.
     .filter(j => ui.posted === "all" || PLACED.includes(j.status) || (seenDays(j) ?? 0) <= Number(ui.posted));
 }
@@ -582,8 +631,12 @@ function renderTabs(jobs) {
     `<button class="chip" data-cat="${esc(c)}" aria-pressed="${ui.cats.has(c)}"><span class="dot" style="background:${catColor(c)}"></span>${esc(c)}</button>`).join("");
   $("posted").innerHTML = `<span class="msg">posted within</span>` + POSTED.map(([k, l]) =>
     `<button class="chip" data-posted="${k}" aria-pressed="${ui.posted === k}">${l}</button>`).join("");
-  $("tiers").innerHTML = `<span class="msg">kind of bet</span>` + TIER_FILTERS.map(([k, l]) =>
-    `<button class="chip" data-tier="${k}" aria-pressed="${ui.tiers.has(k)}">${l}</button>`).join("");
+  const shown = jobs.filter(isVisible).filter(j => j.status !== "skipped");
+  $("views").innerHTML = VIEWS.map(([k, l]) =>
+    `<button class="tab" data-view="${k}" aria-pressed="${ui.view === k}">${l}<span class="n">${shown.filter(j => (k === "early") === Boolean(isEarlyJob(j))).length}</span></button>`).join("");
+  $("tiers").innerHTML = ui.view !== "early" ? `<span class="msg">big, late-stage and unverified companies: never in today's bets</span>` :
+    `<span class="msg">stage</span>` + STAGE_FILTERS.map(([k, l]) =>
+    `<button class="chip" data-stage="${k}" aria-pressed="${ui.stages.has(k)}">${l}</button>`).join("");
 }
 
 function renderQueue(jobs) {
@@ -598,7 +651,7 @@ function renderQueue(jobs) {
       <div class="job-main">
         ${coLine(j.company)}
         <a class="job-title" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>
-        <div class="job-meta"><span title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>${postedTag(j)}${seedTag(j.company)}${backedTag(j.company)}${when ? `<span class="when">${esc(when)}</span>` : ""}</div>
+        <div class="job-meta"><span title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>${postedTag(j)}${upsideTag(j.company)}${backedTag(j.company)}${when ? `<span class="when">${esc(when)}</span>` : ""}</div>
       </div>
       <div class="job-act marks" role="group" aria-label="Status for ${esc(j.title)}">
         ${MARKS.map(([k, l]) => `<button type="button" class="mark ${k}" data-id="${esc(j.id)}" data-set="${k}" aria-pressed="${j.status === k}">${l}</button>`).join("")}
@@ -608,8 +661,8 @@ function renderQueue(jobs) {
 }
 
 // ---------- No pile-ups: one company can't flood the list ----------
-// Every company's newest role comes first, then everyone's second role, and so on, with freshly seeded
-// startups first within each round. Past PER_COMPANY roles, a company's rest is folded behind a
+// Every company's newest role comes first, then everyone's second role, and so on, highest upside first
+// within each round. Past PER_COMPANY roles, a company's rest is folded behind a
 // "+ N more" button (nothing is dropped). Searching unfolds everything.
 const PER_COMPANY = 2;
 function spreadOut(jobs, fold) {
@@ -619,7 +672,7 @@ function spreadOut(jobs, fold) {
   Object.values(groups).forEach(g => g.sort(byNewest));
   const ranked = [];
   Object.values(groups).forEach(g => g.forEach((j, k) => ranked.push({ j, k })));
-  ranked.sort((a, b) => a.k - b.k || seedRank(a.j.company) - seedRank(b.j.company) || byNewest(a.j, b.j) || a.j.company.localeCompare(b.j.company));
+  ranked.sort((a, b) => a.k - b.k || jobPts(b.j) - jobPts(a.j) || byNewest(a.j, b.j) || a.j.company.localeCompare(b.j.company));
   if (!fold) return ranked.map(r => r.j);
   const out = [];
   for (const { j, k } of ranked) {
@@ -635,14 +688,16 @@ function spreadOut(jobs, fold) {
 }
 
 function renderCompanies(jobs) {
-  const order = companies.map((c, i) => ({ c, i })).sort((a, b) => seedRank(a.c.name) - seedRank(b.c.name) || a.i - b.i).map(x => x.c);
+  // Early companies first, highest upside first; late-stage ones after.
+  const order = companies.map((c, i) => ({ c, i }))
+    .sort((a, b) => isEarly(b.c.name) - isEarly(a.c.name) || upsideOf(b.c.name).pts - upsideOf(a.c.name).pts || a.i - b.i).map(x => x.c);
   $("cos").innerHTML = order.map(c => {
     const open = jobs.filter(j => j.company === c.name && j.open !== false && j.status !== "skipped").length;
     const foot = c.board === "link" ? (open ? `${open} open here · check by hand too` : "check by hand") : `${open} open here`;
     return `<article class="co sk soft">
       <div class="co-top"><span class="co-name">${esc(c.name)}</span><span class="co-tag" style="color:${catColor(c.category)}">${esc(c.category.toLowerCase())}</span></div>
       <p class="co-why">${esc(c.why)}</p>
-      ${seedTag(c.name)}
+      ${isEarly(c.name) ? upsideTag(c.name) : `<span class="when">late stage · not in today's bets</span>`}
       ${backedTag(c.name)}
       <div class="co-foot"><span class="count">${esc(foot)}</span><a href="${esc(safeUrl(c.careersUrl))}" target="_blank" rel="noopener">${esc(c.linkLabel || "Careers")} ↗</a></div>
     </article>`;
@@ -672,16 +727,16 @@ function fillNote(c) {
     .replaceAll("{what}", what);
 }
 function renderSeeded(jobs) {
-  const all = companies.filter(c => isSeeded(c.name)).concat(leadCos.filter(c => isSeeded(c.name)))
-    .sort((a, b) => (seedMonths(a.name) ?? 999) - (seedMonths(b.name) ?? 999) || a.name.localeCompare(b.name));
+  const all = companies.filter(c => isSeeded(c.name) && isEarly(c.name)).concat(leadCos.filter(c => isSeeded(c.name) && isEarly(c.name)))
+    .sort((a, b) => upsideOf(b.name).pts - upsideOf(a.name).pts || (seedMonths(a.name) ?? 999) - (seedMonths(b.name) ?? 999) || a.name.localeCompare(b.name));
   const openAt = (name) => jobs.filter(j => j.company === name && j.open !== false && j.status === "new").length;
-  const roles = jobs.filter(j => isSeeded(j.company) && j.open !== false && j.status === "new")
-    .sort((a, b) => seedRank(a.company) - seedRank(b.company) || sortTime(b).localeCompare(sortTime(a)));
+  const roles = jobs.filter(j => isSeeded(j.company) && isEarly(j.company) && j.open !== false && j.status === "new")
+    .sort((a, b) => jobPts(b) - jobPts(a) || sortTime(b).localeCompare(sortTime(a)));
   $("seed-roles-h").textContent = roles.length ? `${roles.length} open role${roles.length > 1 ? "s" : ""} to review` : "No new roles from them right now: check their careers pages below";
   $("seed-roles").innerHTML = roles.map(j => `<article class="pick sk soft">
-      <span class="tier">pre-IPO bet · ${esc(catOf(j.company).toLowerCase())}</span>
+      <span class="tier">${esc(betLabel(j.company))} · ${esc(catOf(j.company).toLowerCase())}</span>
       ${coLine(j.company)}
-      ${seedTag(j.company)}
+      ${upsideTag(j.company)}
       ${postedTag(j)}
       <a class="t" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>
       <span class="m" title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>
@@ -731,12 +786,13 @@ function renderAll() {
 }
 
 // ---------- Events ----------
-function saveUi() { store.ui = { tab: ui.tab, posted: ui.posted, tiers: [...ui.tiers] }; saveStore(); }
+function saveUi() { store.ui = { tab: ui.tab, posted: ui.posted, view: ui.view, stages: [...ui.stages] }; saveStore(); }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; saveUi(); renderAll(); });
 $("cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; const c = b.dataset.cat; ui.cats.has(c) ? ui.cats.delete(c) : ui.cats.add(c); renderAll(); });
 $("q").addEventListener("input", e => { ui.q = e.target.value; renderAll(); });
 $("posted").addEventListener("click", e => { const b = e.target.closest("[data-posted]"); if (!b) return; ui.posted = b.dataset.posted; saveUi(); renderAll(); });
-$("tiers").addEventListener("click", e => { const b = e.target.closest("[data-tier]"); if (!b) return; const t = b.dataset.tier; ui.tiers.has(t) ? ui.tiers.delete(t) : ui.tiers.add(t); saveUi(); renderAll(); });
+$("tiers").addEventListener("click", e => { const b = e.target.closest("[data-stage]"); if (!b) return; const t = b.dataset.stage; ui.stages.has(t) ? ui.stages.delete(t) : ui.stages.add(t); saveUi(); renderAll(); });
+$("views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return; ui.view = b.dataset.view; saveUi(); renderAll(); });
 // Circle a mark to set it; tap the circled one again to clear it.
 $("queue").addEventListener("click", e => {
   const f = e.target.closest("button.more-co");
@@ -812,6 +868,7 @@ $("import").addEventListener("change", async e => {
     const found = ld.boards || {};
     companies = companies.map(c => found[c.name] && found[c.name].board && c.board === "link"
       ? { ...c, board: found[c.name].board, careersUrl: found[c.name].careersUrl, linkLabel: "Careers" } : c);
+    (ld.leads || []).forEach(l => { const k = normName(l.name); if (k && (!leadByName[k] || (l.date || "") > (leadByName[k].date || ""))) leadByName[k] = l; });
     const known = new Set(companies.map(c => normName(c.name)));
     leadCos = (ld.leads || []).filter(l => l.name && !known.has(normName(l.name))).map(l => ({
       name: l.name, category: "Found in news", tier: "wild", lead: true, board: l.board || "link",
