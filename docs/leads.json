@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:46:50Z",
+ "updatedAt": "2026-12-16T21:54:40Z",
  "backfilled": true,
  "errors": [],
  "leads": [
@@ -2452,16 +2452,6 @@
    "date": "2021-12-20T15:28:00Z",
    "sourceTitle": "Seattle VR startup Rec Room raises $145M, reaches $3.5B valuation",
    "sourceUrl": "https://www.geekwire.com/2021/seattle-vr-startup-rec-room-hits-3-5b-valuation-with-new-145m-round/",
-   "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-12-14T04:33:50Z"
-  },
-  {
-   "name": "Tasso",
-   "stage": "funding",
-   "amount": "$100M",
-   "date": "2021-12-17T18:41:36Z",
-   "sourceTitle": "Seattle startup Tasso lands $100M for self-administered blood collection devices",
-   "sourceUrl": "https://www.geekwire.com/2021/seattle-startup-tasso-lands-100m-for-self-administered-blood-collection-devices/",
    "firstSeen": "2026-11-27T04:43:54Z",
    "checkedAt": "2026-12-14T04:33:50Z"
   }
