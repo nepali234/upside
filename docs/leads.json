@@ -1,8 +1,21 @@
 {
- "updatedAt": "2026-12-15T10:58:18Z",
+ "updatedAt": "2026-12-16T06:46:50Z",
  "backfilled": true,
  "errors": [],
  "leads": [
+  {
+   "name": "Neuralwatt",
+   "stage": "funding",
+   "amount": "$7M",
+   "date": "2026-12-15T12:00:00Z",
+   "sourceTitle": "Seattle startup Neuralwatt lands $7M to help data centers squeeze more AI out of the power they already have",
+   "sourceUrl": "https://www.geekwire.com/2026/seattle-startup-neuralwatt-lands-7m-to-help-data-centers-squeeze-more-ai-out-of-the-power-they-already-have/",
+   "firstSeen": "2026-12-16T06:46:50Z",
+   "board": "ashby",
+   "slug": "neuralwatt",
+   "careersUrl": "https://jobs.ashbyhq.com/neuralwatt",
+   "checkedAt": "2026-12-16T06:46:50Z"
+  },
   {
    "name": "Talus Bio",
    "stage": "funding",
