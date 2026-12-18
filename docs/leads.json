@@ -1,8 +1,18 @@
 {
- "updatedAt": "2026-12-17T18:37:15Z",
+ "updatedAt": "2026-12-18T18:21:41Z",
  "backfilled": true,
  "errors": [],
  "leads": [
+  {
+   "name": "Artly",
+   "stage": "funding",
+   "amount": "$8.8M",
+   "date": "2026-12-18T16:16:55Z",
+   "sourceTitle": "Robotic barista maker Artly raises $8.8M to sell the AI that trains its coffee robots",
+   "sourceUrl": "https://www.geekwire.com/2026/robotic-barista-maker-artly-raises-8-8m-to-sell-the-ai-that-trains-its-coffee-robots/",
+   "firstSeen": "2026-12-18T18:21:41Z",
+   "checkedAt": "2026-12-18T18:21:41Z"
+  },
   {
    "name": "Neuralwatt",
    "stage": "funding",
@@ -24,7 +34,7 @@
    "sourceTitle": "Seattle startup Talus Bio lands $14M for AI that targets floppy, hard-to-drug proteins",
    "sourceUrl": "https://www.geekwire.com/2026/seattle-startup-talus-bio-lands-14m-for-ai-that-targets-floppy-hard-to-drug-proteins/",
    "firstSeen": "2026-12-03T16:03:03Z",
-   "checkedAt": "2026-12-11T06:47:04Z"
+   "checkedAt": "2026-12-18T18:21:41Z"
   },
   {
    "name": "Zin Boats",
