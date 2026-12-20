@@ -38,14 +38,30 @@ class FilterTests(unittest.TestCase):
                   "Propulsion Technician I", "Solutions Architect"]:
             self.assertFalse(self.keep(t), t)
 
-    def test_locations_greater_seattle_only(self):
+    def test_seattle_area_is_home(self):
         for loc in ["Seattle, WA", "Bellevue, Washington", "US, WA, Redmond", "Kirkland, WA", "Everett, WA",
                     "Bothell", "Renton, WA", "Tacoma, WA", "SEA, SF, NY, Toronto", "NYC, Sea, SF, Tor",
                     "San Francisco · Seattle · Remote", "Seattle, WA · Atlanta · Costa Mesa"]:
+            self.assertTrue(scraper.in_home(loc, FILTERS), loc)
             self.assertTrue(self.keep("Software Engineer", loc), loc)
-        for loc in ["Remote (US)", "US-Remote, Chicago", "San Francisco · Toronto", "Austin, TX", "3 Locations", "",
-                    "Washington, D.C.", "Everett, MA", "Kent, UK", "London, UK", "Costa Mesa, California, United States"]:
+        for loc in ["Remote (US)", "Austin, TX", "Washington, D.C.", "Everett, MA", "Kent, UK", ""]:
+            self.assertFalse(scraper.in_home(loc, FILTERS), loc)
+
+    def test_anywhere_in_the_us(self):
+        for loc in ["Remote (US)", "US-Remote, Chicago", "San Francisco · Toronto", "Austin, TX", "Washington, D.C.",
+                    "Everett, MA", "Costa Mesa, California, United States", "US, CA, Santa Clara", "NYC", "SF", "Remote",
+                    "REMOTE", "Remote in USA", "Albuquerque, New Mexico", "Dublin, CA", "Vancouver, WA", "Portland, ME",
+                    "Remote - US or Canada", "London · New York", "Indianapolis, Indiana", "Starbase, TX", "New York, NY (Hybrid)"]:
+            self.assertTrue(self.keep("Software Engineer", loc), loc)
+        for loc in ["3 Locations", "", "Kent, UK", "London, UK", "Toronto, ON", "Toronto, Ontario, CA", "Bangalore, IN",
+                    "Bengaluru, Karnataka, India", "Berlin, DE", "Tel Aviv, IL", "Vancouver, BC", "Remote (EU)", "Remote in Canada",
+                    "London · Remote", "Mexico City, Mexico", "Perth, WA, Australia", "San José Province, San José, Costa Rica", "Hybrid", "ONSITE OR HYBRID"]:
             self.assertFalse(self.keep("Software Engineer", loc), loc)
+
+    def test_scope_home_goes_back_to_seattle_only(self):
+        local = dict(FILTERS, location_scope="home")
+        self.assertTrue(scraper.is_match(j("Software Engineer", "Seattle, WA"), local))
+        self.assertFalse(scraper.is_match(j("Software Engineer", "Austin, TX"), local))
 
 
 class FitCheckTests(unittest.TestCase):
@@ -210,7 +226,7 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(next(r for r in merged if r["id"] == "gh-x-1")["postedAt"], "2026-10-20T00:00:00Z")
 
         # Saved jobs that no longer fit the filters (e.g. after narrowing locations) are dropped.
-        stale = dict(merged[0], id="gh-x-99", location="Austin, TX")
+        stale = dict(merged[0], id="gh-x-99", location="London, UK")
         merged2, _, _ = self.run_refresh([], merged + [stale], t3)
         self.assertNotIn("gh-x-99", [r["id"] for r in merged2])
 
@@ -254,7 +270,7 @@ class WiderNetTests(unittest.TestCase):
 
     def test_filters_and_blocks_still_apply(self):
         listings = [self.listing("Truveta", title="Senior Software Engineer", lid="1"),
-                    self.listing("Truveta", loc="Austin, TX", lid="2"),
+                    self.listing("Truveta", loc="London, UK", lid="2"),
                     self.listing("Truveta", lid="3", active=False),
                     self.listing("Amazon", lid="4"), self.listing("Zoox", lid="5"), self.listing("Twitch", lid="6")]
         _, new, _ = self.run_feed(listings)
@@ -341,7 +357,7 @@ class HackerNewsTests(unittest.TestCase):
     def test_same_rules_apply(self):
         conf = {"filters": FILTERS, "feeds": [self.FEED], "companies": []}
         posts = [self.post(1, "Acme | Software Engineer | Seattle, WA"),
-                 self.post(2, "Remote Co | Software Engineer | Remote (US)"),                        # not Seattle
+                 self.post(2, "Remote Co | Software Engineer | Remote (EU)"),                        # not in the US
                  self.post(3, "Senior Co | Senior Software Engineer | Seattle"),                    # too senior
                  self.post(4, "Fit Co | Software Engineer | Seattle", "<p>You have 6+ years of experience building APIs."),
                  self.post(5, "Amazon | Software Engineer | Seattle, WA")]                          # never

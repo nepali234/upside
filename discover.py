@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Seed Finder: finds Seattle-area private companies that just raised money, and their job boards.
+Seed Finder: finds private US companies that just raised money, and their job boards.
 
 The whole idea in four steps:
-  1. Read funding news feeds (RSS, free, no key). Today: GeekWire's funding and seed-round tags.
-  2. Keep stories about a Seattle-area company raising a private round (pre-seed, seed, Series A,
+  1. Read funding news feeds (RSS, free, no key). Today: GeekWire's funding and seed-round
+     tags for the Seattle area, and FinSMEs' USA category for the rest of the country.
+  2. Keep stories about a company raising a private round (pre-seed, seed, Series A,
      B, C and later: anything before an IPO), and pull out the company's name, the round, the
      amount and the date. IPOs, acquisitions and public companies are skipped: the point is
      stock that can still grow before it goes public.
@@ -68,8 +69,9 @@ def read_news(feed, pages, fetch=http_text, pause=1.0):
             if page == 1:
                 raise
             break  # past the last page
-        if not got:
-            break
+        seen = {i["url"] for i in items}
+        if not any(i["url"] not in seen for i in got):
+            break  # nothing new: past the end, or a feed that ignores ?paged= and repeats page 1
         items += got
         if page < pages:
             time.sleep(pause)
@@ -77,7 +79,7 @@ def read_news(feed, pages, fetch=http_text, pause=1.0):
 
 
 # ---------------------------------------------------------------------------
-# 2. Is it a Seattle-area early round, and who raised it?
+# 2. Is it an early round in the right place, and who raised it?
 # ---------------------------------------------------------------------------
 
 # Not a private round: going public, being bought, or already public.
@@ -137,6 +139,9 @@ NAME_RULES = [
     re.compile(rf"^(?:exclusive:\s*)?(?P<n>{NAME})\s+{VERB}"),
     re.compile(rf"\b(?:launch|launches|unveil|unveils|debut|debuts)\s+(?:[a-z][\w-]*\s+){{0,4}}(?P<n>{NAME})\s+with\s+\$"),
 ]
+# Title Case headlines, as FinSMEs writes them: "Plastic Labs Raises $10M in Seed Funding".
+# Sentence-case feeds never match (their verb is lowercase).
+HEADLINE = re.compile(r"^(?P<n>\S.{0,39}?),?\s+(?:Raises|Closes|Secures|Lands|Completes|Receives|Announces|Nabs|Gets)\b")
 NOT_NAMES = {"seattle", "bellevue", "redmond", "kirkland", "washington", "wash", "the", "a", "an", "former", "exclusive",
              "new", "microsoft", "amazon", "google", "apple", "meta", "startup", "this", "that", "its", "ex", "two",
              "three", "former microsoft", "former amazon", "former apple", "seattle startup", "pacific northwest",
@@ -146,8 +151,9 @@ NOT_NAMES = {"seattle", "bellevue", "redmond", "kirkland", "washington", "wash",
 def name_of(item):
     """The company's name, from the story's opening sentence first and then the headline. None if unsure."""
     first = re.split(r"(?<=[a-z0-9)])\.\s", item["text"], maxsplit=1)[0]
-    for text in (first, item["title"]):
-        for rule in NAME_RULES:
+    headline = HEADLINE.search(item["title"])
+    for text, rules in ((item["title"], [HEADLINE] if headline else []), (first, NAME_RULES), (item["title"], NAME_RULES)):
+        for rule in rules:
             m = rule.search(text)
             if not m:
                 continue
@@ -158,15 +164,18 @@ def name_of(item):
     return None
 
 
-def lead_from(item, area):
-    """A news item -> a lead dict, {"unnamed": ...} when it fits but the name can't be read, or None."""
+def lead_from(item, area, nationwide=False):
+    """A news item -> a lead dict, {"unnamed": ...} when it fits but the name can't be read, or None.
+    "home" says whether the company is in the home area. nationwide=True is for feeds that only cover
+    US companies: their stories count wherever the company is."""
     opening = f"{item['title']}. {item['text'][:700]}"
     stage = stage_of(opening)
-    if not stage or not in_area(opening, area):
+    home = in_area(opening, area)
+    if not stage or not (home or nationwide):
         return None
     name = name_of(item)
     base = {"stage": stage, "amount": amount_of(opening), "date": item["date"],
-            "sourceTitle": item["title"], "sourceUrl": item["url"]}
+            "sourceTitle": item["title"], "sourceUrl": item["url"], "home": home}
     if not name:
         return {"unnamed": True, **base}
     if BLOCKED_COMPANIES.search(name):
@@ -233,7 +242,8 @@ def discover(config, saved, now=None, fetch_text=http_text, get=None, pause=1.0)
     now = now or datetime.now(timezone.utc)
     stamp = now.strftime(ISO)
     opts = {**DEFAULTS, **config.get("seedFinder", {})}
-    area = re.compile(config["filters"]["location_include"], re.I)
+    area = re.compile(config["filters"]["location_home"], re.I)
+    everywhere = config["filters"].get("location_scope") == "us"
     cutoff = (now - timedelta(days=365 * opts["years"])).strftime(ISO)
     ignore = {norm_name(n) for n in config.get("seedFinder", {}).get("ignore", [])}
     watch = {norm_name(c["name"]): c for c in config["companies"]}
@@ -241,20 +251,28 @@ def discover(config, saved, now=None, fetch_text=http_text, get=None, pause=1.0)
         for a in c.get("aliases", []):
             watch[norm_name(a)] = c
 
-    leads = {norm_name(l["name"]): l for l in saved.get("leads", [])}
+    leads = {norm_name(l["name"]): l for l in saved.get("leads", []) if norm_name(l["name"]) not in ignore}
     unnamed = {u["sourceUrl"]: u for u in saved.get("unnamed", [])}
     errors = []
-    pages = 1 if saved.get("backfilled") else opts["backfillPages"]
+    # Each feed is read far back once, then only its newest page. An old-style "backfilled": true
+    # doesn't say which feeds, so they're all read back once more (harmless: leads merge by name).
+    backfilled = saved["backfilled"] if isinstance(saved.get("backfilled"), list) else []
     for feed in config.get("news", []):
+        nationwide = feed.get("area") == "us"
+        if nationwide and not everywhere:
+            continue
+        pages = 1 if feed["name"] in backfilled else feed.get("backfillPages", opts["backfillPages"])
         try:
             items = read_news(feed, pages, fetch_text, pause)
         except Exception as e:  # a broken feed never stops the run
             errors.append(f"{feed['name']}: {type(e).__name__}: {e}")
             continue
+        if feed["name"] not in backfilled:
+            backfilled = backfilled + [feed["name"]]
         for item in items:
             if not item["date"] or item["date"] < cutoff:
                 continue
-            lead = lead_from(item, area)
+            lead = lead_from(item, area, nationwide)
             if not lead:
                 continue
             if lead.get("unnamed"):
@@ -267,15 +285,21 @@ def discover(config, saved, now=None, fetch_text=http_text, get=None, pause=1.0)
             old = leads.get(key)
             if not old:
                 leads[key] = {**lead, "firstSeen": stamp}
-            elif (lead["date"] or "") > (old.get("date") or ""):
+                continue
+            # Leads saved before the radar went nationwide have no "home": they were all local.
+            home = old.get("home", True) or lead["home"]
+            if (lead["date"] or "") > (old.get("date") or ""):
                 old.update({k: v for k, v in lead.items() if v})  # a newer round: keep its details
+            old["home"] = home
 
     # Boards: leads, plus watchlist companies still checked by hand.
     boards = dict(saved.get("boards", {}))
     to_check = [l for l in leads.values() if due(l, now, opts["recheckDays"])]
     to_check += [{"name": c["name"], **boards.get(c["name"], {})} for c in config["companies"]
                  if c.get("board") == "link" and c.get("seed") and due(boards.get(c["name"], {}), now, opts["recheckDays"])]
-    to_check.sort(key=lambda r: r.get("checkedAt") or "")  # never-checked first
+    # Never-checked first, home area before the rest, newest money before old.
+    to_check.sort(key=lambda r: r.get("date") or "", reverse=True)
+    to_check.sort(key=lambda r: (r.get("checkedAt") or "", not r.get("home", True)))
     to_check = to_check[:opts["maxChecksPerRun"]]
     with ThreadPoolExecutor(max_workers=8) as pool:
         found = list(pool.map(lambda r: find_board(r["name"], get), to_check))
@@ -290,7 +314,7 @@ def discover(config, saved, now=None, fetch_text=http_text, get=None, pause=1.0)
     keep = lambda r: (r.get("date") or "") >= cutoff
     return {
         "updatedAt": stamp,
-        "backfilled": saved.get("backfilled", False) or not errors,
+        "backfilled": backfilled,
         "errors": errors,
         "leads": sorted((l for l in leads.values() if keep(l)), key=lambda l: l.get("date") or "", reverse=True),
         "unnamed": sorted((u for u in unnamed.values() if keep(u)), key=lambda u: u.get("date") or "", reverse=True)[:60],
@@ -305,7 +329,7 @@ def main():
     result = discover(config, load_json(LEADS_FILE, {}))
     LEADS_FILE.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     with_board = [l for l in result["leads"] if l.get("board")]
-    print(f"{len(result['leads'])} seeded startups found, {len(with_board)} with a job board the radar now reads.")
+    print(f"{len(result['leads'])} funded startups found, {len(with_board)} with a job board the radar now reads.")
     for l in with_board:
         print(f"  - {l['name']}: {l['board']}/{l['slug']}")
     upgraded = [n for n, b in result["boards"].items() if b.get("board")]

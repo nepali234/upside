@@ -5,7 +5,8 @@ Upside Radar scraper.
 The whole idea in four steps:
   1. Read the watchlist (docs/companies.json).
   2. Ask each company's job board for its open jobs (plain HTTP, no AI).
-  3. Keep the ones that fit: software roles, your level, US or remote.
+  3. Keep the ones that fit: software roles, your level, anywhere in the United States
+     (the page puts the Seattle area first).
   4. Merge into docs/jobs.json, remembering when each job was first seen
      and marking jobs that disappeared as closed.
 
@@ -209,7 +210,8 @@ def google_jobs(page, location):
 
 def fetch_google(company):
     """Google has no job-board API, but its careers search page lists each role as a link
-    ('jobs/results/<id>-<title-slug>'). We search each office by name, so every role found is local.
+    ('jobs/results/<id>-<title-slug>'). We search each office by name, then the whole
+    country; a role found at an office keeps that office as its location.
     No posting date or description, so the Fit Check can't read these (like Workday)."""
     g = company.get("google", {})
     found = {}
@@ -225,7 +227,7 @@ def fetch_google(company):
             new = [j for j in jobs if j["id"] not in found]
             for j in new:
                 found[j["id"]] = j
-            if len(new) < 10:
+            if not new or len(jobs) < 10:  # a repeated page, or the last one
                 break
     return list(found.values())
 
@@ -257,7 +259,9 @@ def fetch_simplify(feed):
 
 HN_ROLE = re.compile(r"engineer|developer|programmer|\bSWE\b|\bSDE\b|software|full[- ]?stack|back[- ]?end", re.I)
 HN_PLACE = re.compile(r"seattle|bellevue|redmond|kirkland|bothell|everett|renton|issaquah|tacoma|\bSEA\b|puget sound"
-                      r"|remote|on-?site|hybrid|in[- ]office|,\s*[A-Za-z]{2}\b", re.I)
+                      r"|remote|on-?site|hybrid|in[- ]office|,\s*[A-Za-z]{2}\b"
+                      r"|\bNYC\b|new york|\bSF\b|san francisco|bay area|silicon valley|palo alto|mountain view|los angeles"
+                      r"|boston|austin|chicago|denver|boulder|atlanta|san diego|united states|\bUSA?\b", re.I)
 
 
 def hn_job(comment):
@@ -313,6 +317,55 @@ FETCHERS = {
 # 2. Filtering: is this a job worth showing?
 # ---------------------------------------------------------------------------
 
+# Reading a location. Boards write places every which way ("US, CA, Santa Clara", "SF", "Remote (US)",
+# "Bangalore, IN"), so this looks for proof of a US place and knows the lookalikes.
+US_COUNTRY = re.compile(r"\bUSA?\b|\bU\.S\.|(?i:united states|\bnorth america\b|\bamericas\b)")
+US_STATE = re.compile(
+    r"\b(?:alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|"
+    r"indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|"
+    r"nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|"
+    r"pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|"
+    r"west virginia|wisconsin|wyoming|district of columbia|puerto rico)\b", re.I)
+# Two-letter codes count only in capitals after a comma, bracket or dash: "Austin, TX", "Remote - CA".
+US_CODE = re.compile(
+    r"[,(/-]\s*(?:A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|"
+    r"T[NX]|UT|V[AT]|W[AIVY])\b(?!\s*,\s*(?:Canada|Australia|Brazil|India|Germany))")
+US_CITY = re.compile(
+    r"\b(?:SF|NYC?|LA|DC)\b|(?i:\b(?:san francisco|bay area|silicon valley|palo alto|menlo park|mountain view|sunnyvale|"
+    r"santa clara|cupertino|redwood city|san mateo|foster city|oakland|berkeley|fremont|los angeles|el segundo|hawthorne|"
+    r"long beach|costa mesa|irvine|santa monica|culver city|san diego|brooklyn|manhattan|boston|austin|dallas|houston|"
+    r"chicago|denver|boulder|atlanta|miami|philadelphia|pittsburgh|detroit|minneapolis|phoenix|scottsdale|salt lake city|"
+    r"las vegas|nashville|raleigh|durham|charlotte|baltimore|arlington|reston|mclean|huntsville|starbase|"
+    r"cape canaveral)\b|\bsan jos[eé]\b(?!.*costa rica))")
+# Codes that are also countries or provinces ("Pune, IN", "Berlin, DE", "Toronto, CA", "Perth, WA").
+ABROAD = re.compile(
+    r"(?<!new )\bmexico\b|\b(?:canada|united kingdom|england|scotland|ireland|germany|france|spain|portugal|italy|"
+    r"netherlands|belgium|switzerland|austria|sweden|norway|denmark|finland|poland|czechia|romania|ukraine|serbia|greece|"
+    r"turkey|israel|india|pakistan|china|taiwan|japan|korea|singapore|malaysia|vietnam|thailand|philippines|indonesia|"
+    r"australia|new zealand|brazil|argentina|colombia|chile|peru|costa rica|nigeria|kenya|egypt|south africa|"
+    r"united arab emirates|uk|uae|emea|europe|latam|apac|bangalore|bengaluru|hyderabad|pune|mumbai|delhi|gurgaon|"
+    r"gurugram|noida|chennai|berlin, de|munich|hamburg|tel aviv|haifa|herzliya|jerusalem|bogot[aá]|medell[ií]n|"
+    r"buenos aires|toronto|montr[eé]al|ottawa|calgary|vancouver(?!,? *(?:wa\b|washington))|tbilisi|perth|sydney)\b", re.I)
+ANY_REMOTE = re.compile(r"^\W*(?:(?:100%|fully|full|work)\W+)?remote(?:\W+(?:anywhere|worldwide|global|only|ok|first|friendly))*\W*$", re.I)
+
+
+def in_us(location):
+    """True when any place in a location is in the United States. A bare "Remote" counts only when the
+    posting names no other place ("London · Remote" is a London job). Can't tell = False."""
+    parts = [p.strip() for p in re.split(r"[;·|•]| or ", location or "") if p.strip()]
+    for part in parts:
+        if US_COUNTRY.search(part) or US_CITY.search(part):
+            return True
+        if not ABROAD.search(part) and (US_STATE.search(part) or US_CODE.search(part)):
+            return True
+    return bool(parts) and all(ANY_REMOTE.match(p) for p in parts)
+
+
+def in_home(location, filters):
+    """The area that comes first (Greater Seattle): location_home in companies.json."""
+    return bool(re.search(filters["location_home"], location or "", re.I))
+
+
 def why_not(job, filters):
     """Return the reason a job doesn't fit, or None if it does."""
     title, location = job["title"], job["location"]
@@ -321,10 +374,13 @@ def why_not(job, filters):
     m = re.search(filters["title_exclude"], title, re.I)
     if m:
         return f"title says '{m.group(0)}'"
-    # Location: Greater Seattle Area only. A job listing several cities counts
-    # if any of them is in the area. No location listed = can't tell = skip.
-    if not re.search(filters["location_include"], location or "", re.I):
-        return "not in the Seattle area"
+    # Location: anywhere in the US ("location_scope": "us") or the home area only ("home").
+    # A job listing several cities counts if any of them fits. No location = can't tell = skip.
+    if not in_home(location, filters):
+        if filters.get("location_scope") != "us":
+            return "not in the home area"
+        if not in_us(location):
+            return "not in the US"
     # Fit Check: the title is a label; the description says what the job really asks for.
     # No description (Workday, saved jobs) = can't tell = keep.
     rule = filters.get("description_exclude")
@@ -476,7 +532,8 @@ def refresh(config, existing_jobs, fetchers=FETCHERS, now=None, feed_fetchers=FE
 # 4. Notify (optional) and save
 # ---------------------------------------------------------------------------
 
-NEAR = re.compile(r"seattle|bellevue|redmond|kirkland|everett|bothell|remote", re.I)
+NEAR = re.compile(r"seattle|bellevue|redmond|kirkland|everett|bothell", re.I)  # listed first
+SUMMARY_MAX = 150
 
 
 def summary_text(new_jobs, errors):
@@ -484,7 +541,9 @@ def summary_text(new_jobs, errors):
         lines = ["No new roles today."]
     else:
         ordered = sorted(new_jobs, key=lambda j: not NEAR.search(j["location"]))
-        lines = [f"{len(new_jobs)} new role(s):"] + [f"- {j['company']}: {j['title']} ({j['location'] or 'n/a'})" for j in ordered]
+        lines = [f"{len(new_jobs)} new role(s):"] + [f"- {j['company']}: {j['title']} ({j['location'] or 'n/a'})" for j in ordered[:SUMMARY_MAX]]
+        if len(ordered) > SUMMARY_MAX:
+            lines.append(f"...and {len(ordered) - SUMMARY_MAX} more on the page")
     if errors:
         lines += ["", "Boards that could not be checked:"] + [f"- {e}" for e in errors]
     return "\n".join(lines)

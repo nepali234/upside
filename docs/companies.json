@@ -3,7 +3,8 @@
     "title_include": "software|developer|\\bSDE\\b|\\bSWE\\b|back[- ]?end|full[- ]?stack|platform engineer|infrastructure engineer|infrastructure systems|cloud engineer|\\bSRE\\b|site reliability|member of technical staff|forward deployed|founding engineer|\\bAI engineer|data engineer|embedded|autonomy",
     "title_exclude": "senior|\\bsr\\.?\\b|(?<!technical )staff|principal|\\blead\\b|manager|director|\\bhead\\b|chief|intern|research scientist|\\bIII\\b|\\bIV\\b|architect|\\bvp\\b|technician|\\bph\\.?\\s?d\\b|active clearance",
     "description_exclude": "(?:(?:\\b(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)\\s*\\+|\\b(?:at least|a minimum of|minimum of|minimum)\\s+(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)|\\b(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)\\s*(?:-|–|to)\\s*\\d+|\\b(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)\\s+or more)\\s*\\+?\\s*(?:\\(\\d+\\)\\s*)?years?\\b[^.;]{0,40}?\\b(?:experience|building|developing|working|writing|shipping|designing|professional|industry|engineering))|(?:\\b(?:possess|hold|have)\\b(?:(?!obtain|eligib)[^.;]){0,25}\\bactive\\b(?:u\\.s\\.|[^.;]){0,40}\\bclearance|\\b(?:active|current)\\s+(?:u\\.?s\\.?\\s+)?(?:ts|top secret|secret|ts/sci)[^.;]{0,25}clearance\\s+(?:is\\s+)?required|\\bclearance is required)|(?:\\bph\\.?\\s?d\\.?\\b[^.;]{0,60}\\brequired\\b|\\brequires? a ph\\.?\\s?d\\b|\\bmust have a ph\\.?\\s?d\\b)",
-    "location_include": "seattle|bellevue|redmond|kirkland|bothell|everett(?!,? ?ma)|renton|issaquah|sammamish|woodinville|lynnwood|tukwila|tacoma|mercer island|shoreline|kent,? ?wa|\\bSEA\\b|puget sound"
+    "location_scope": "us",
+    "location_home": "seattle|bellevue|redmond|kirkland|bothell|everett(?!,? ?ma)|renton|issaquah|sammamish|woodinville|lynnwood|tukwila|tacoma|mercer island|shoreline|kent,? ?wa|\\bSEA\\b|puget sound"
   },
 
   "feeds": [
@@ -14,10 +15,11 @@
 
   "news": [
     { "name": "GeekWire funding", "url": "https://www.geekwire.com/tag/funding/feed/" },
-    { "name": "GeekWire seed rounds", "url": "https://www.geekwire.com/tag/seed-round/feed/" }
+    { "name": "GeekWire seed rounds", "url": "https://www.geekwire.com/tag/seed-round/feed/" },
+    { "name": "FinSMEs USA", "url": "https://www.finsmes.com/category/usa/feed", "area": "us", "backfillPages": 1 }
   ],
 
-  "seedFinder": { "years": 5, "backfillPages": 40, "recheckDays": 7, "maxChecksPerRun": 80, "ignore": [] },
+  "seedFinder": { "years": 5, "backfillPages": 40, "recheckDays": 7, "maxChecksPerRun": 250, "ignore": [] },
 
   "backers": {
     "Anduril": "Founders Fund, a16z",
@@ -160,7 +162,7 @@
       "why": "Google Cloud and its own AI chips (TPUs). Large offices in Seattle and Kirkland.",
       "careersUrl": "https://www.google.com/about/careers/applications/jobs/results/?q=software%20engineer&target_level=EARLY&target_level=MID&location=Seattle%2C%20WA%2C%20USA&location=Kirkland%2C%20WA%2C%20USA",
       "linkLabel": "Seattle and Kirkland search", "board": "google", "slug": "google",
-      "google": { "search": "software engineer", "locations": ["Seattle, WA, USA", "Kirkland, WA, USA"], "levels": ["EARLY", "MID"] } },
+      "google": { "search": "software engineer", "locations": ["Seattle, WA, USA", "Kirkland, WA, USA", "United States"], "levels": ["EARLY", "MID"] } },
     { "name": "Meta", "stage": "late", "category": "Big tech", "tier": "safe", "hq": "Menlo Park, CA",
       "why": "Builds some of the largest AI data centers and infrastructure. Big Bellevue and Seattle presence.",
       "careersUrl": "https://www.metacareers.com/jobs?q=software%20engineer",

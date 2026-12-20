@@ -14,7 +14,7 @@ import discover  # noqa: E402
 import scraper  # noqa: E402
 
 CONFIG = json.loads((Path(__file__).resolve().parent.parent / "docs" / "companies.json").read_text())
-AREA = re.compile(CONFIG["filters"]["location_include"], re.I)
+AREA = re.compile(CONFIG["filters"]["location_home"], re.I)
 NOW = datetime(2026, 11, 26, 14, 0, tzinfo=timezone.utc)
 
 
@@ -78,6 +78,19 @@ class ReadingNewsTests(unittest.TestCase):
         self.assertTrue(lead["unnamed"])
         self.assertEqual(lead["amount"], "$16M")
 
+    def test_reads_title_case_headlines_from_a_us_feed(self):
+        cases = [("Plastic Labs Raises $10M in Seed Funding", "Plastic Labs", "seed", "$10M"),
+                 ("brightplace Raises $2M in Pre-Seed Funding", "brightplace", "pre-seed", "$2M"),
+                 ("Irregular Raises $200M in Series B funding", "Irregular", "Series B", "$200M"),
+                 ("Artly Raises $8.8M in Funding; Brings Total To $23M", "Artly", "funding", "$8.8M")]
+        for title, name, stage, amount in cases:
+            it = item(title, "Full report available on FinSMEs.")
+            lead = discover.lead_from(it, AREA, nationwide=True)
+            self.assertEqual((lead["name"], lead["stage"], lead["amount"], lead["home"]), (name, stage, amount, False))
+            self.assertIsNone(discover.lead_from(it, AREA), "local feeds still need a local company")
+        for title in ["Plutus Health Receives Investment From Lovell Minnick", "Foo Acquires Bar for $20M"]:
+            self.assertIsNone(discover.lead_from(item(title, ""), AREA, nationwide=True))
+
     def test_never_amazon(self):
         self.assertIsNone(discover.lead_from(item("Seattle startup Zoox raises $5M", "Seattle startup Zoox raised a $5 million seed round."), AREA))
 
@@ -132,7 +145,8 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual(names, ["Glimmer"])  # Aarden is on the watchlist; Dusty is too old
         self.assertEqual(out["leads"][0]["board"], "ashby")
         self.assertEqual(len(out["unnamed"]), 1)
-        self.assertTrue(out["backfilled"])
+        self.assertEqual(out["backfilled"], ["Fake news"])
+        self.assertTrue(out["leads"][0]["home"])
         # Watchlist companies still checked by hand get looked up too.
         self.assertTrue(all("checkedAt" in b for b in out["boards"].values()))
 
@@ -141,6 +155,24 @@ class DiscoverTests(unittest.TestCase):
         out2 = discover.discover(self.config(), out, NOW, fetch_text=lambda u: calls.append(u) or pages[u], get=get, pause=0)
         self.assertEqual(calls, ["https://news.test/feed/"])
         self.assertEqual(out2["leads"][0]["firstSeen"], out["leads"][0]["firstSeen"])
+
+    def test_a_new_feed_is_read_back_once_and_home_sticks(self):
+        config = self.config(maxChecksPerRun=0)
+        config["news"] = config["news"] + [{"name": "US news", "url": "https://us.test/feed/", "area": "us", "backfillPages": 3}]
+        local = rss(("Seattle startup Glimmer raises $4M", "Seattle startup Glimmer raised a $4 million seed round.", "Mon, 23 Nov 2026 10:00:00 +0000"))
+        us = rss(("Glimmer Raises $4M in Seed Funding", "Full report.", "Tue, 24 Nov 2026 10:00:00 +0000"),
+                 ("Plastic Labs Raises $10M in Seed Funding", "Full report.", "Tue, 24 Nov 2026 09:00:00 +0000"))
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            return us if "us.test" in url else local
+        out = discover.discover(config, {"backfilled": ["Fake news"]}, NOW, fetch_text=fetch, get=lambda u: {}, pause=0)
+        self.assertEqual(calls.count("https://us.test/feed/?paged=2"), 1)
+        self.assertNotIn("https://us.test/feed/?paged=3", calls)   # page 2 repeated page 1: stop
+        self.assertEqual({l["name"]: l["home"] for l in out["leads"]}, {"Glimmer": True, "Plastic Labs": False})
+        calls.clear()
+        discover.discover(config, out, NOW, fetch_text=fetch, get=lambda u: {}, pause=0)
+        self.assertEqual(len(calls), 2)
 
     def test_a_broken_feed_is_reported_and_backfill_retried(self):
         def boom(url):
