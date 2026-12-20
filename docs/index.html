@@ -291,6 +291,7 @@ details.box[open] summary::before { content: "– "; }
     <div class="pickers">
       <div class="picker"><span class="lbl">Where</span><div class="cats big" id="areas" role="group" aria-label="Where"></div></div>
       <div class="picker"><span class="lbl">Role</span><div class="cats big" id="roles" role="group" aria-label="Role"></div></div>
+      <div class="picker"><span class="lbl">Sort</span><div class="cats big" id="sorts" role="group" aria-label="Sort"></div></div>
     </div>
     <label class="field"><input type="search" id="q" placeholder="Search title, company or city" aria-label="Search jobs"></label>
     <div class="cats" id="only-co" hidden></div>
@@ -438,7 +439,9 @@ const ROLES = [["all", "All jobs"], ["sde", "SDE"], ["fde", "FDE"], ["bet", "Big
 const isBigBet = memo((name) => { const c = companyOf(name); return isEarly(name) || (c.tier !== "safe" && c.category !== "Big tech" && (c.tier === "wild" || topRank(name) > 0)); });
 const inRole = (j, k) => k === "all" || (k === "bet" ? j.manual || isBigBet(j.company) : FDE.test(j.title) === (k === "fde"));
 const ui = { co: "", area: AREAS.some(([k]) => k === store.ui.area) ? store.ui.area : "all", role: ROLES.some(([k]) => k === store.ui.role) ? store.ui.role : "all", tab: store.ui.tab || "new", cats: new Set(), stages: new Set(), q: "", open: new Set(),
-  posted: "all" };
+  posted: "all", sort: store.ui.sort === "fit" ? "fit" : "new" };
+// "new": just-posted roles on top, by posting time (or the day the radar first saw it). "fit": Seattle first, companies mixed, upside.
+const SORTS = [["new", "Newest"], ["fit", "Best fit"]];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -705,6 +708,8 @@ function renderTabs(jobs) {
     `<button class="chip" data-area="${k}" aria-pressed="${ui.area === k}">${l} <span class="n">${forArea.filter(j => inArea(j, k)).length}</span></button>`).join("");
   $("roles").innerHTML = ROLES.map(([k, l]) =>
     `<button class="chip" data-role="${k}" aria-pressed="${ui.role === k}">${l} <span class="n">${forRole.filter(j => inRole(j, k)).length}</span></button>`).join("");
+  $("sorts").innerHTML = SORTS.map(([k, l]) =>
+    `<button class="chip" data-sort="${k}" aria-pressed="${ui.sort === k}">${l}</button>`).join("");
   const on = ui.cats.size + ui.stages.size + (ui.posted !== "all");
   $("more-on").textContent = on ? ` (${on} on)` : "";
   $("posted").innerHTML = `<span class="msg">posted within</span>` + POSTED.map(([k, l]) =>
@@ -717,10 +722,15 @@ function renderTabs(jobs) {
 const QUEUE_PAGE = 60;
 let queueShown = QUEUE_PAGE, queueKey = "";
 function renderQueue(jobs) {
-  const key = JSON.stringify([ui.co, ui.tab, ui.role, ui.area, ui.posted, ui.q, [...ui.cats], [...ui.stages]]);
+  const key = JSON.stringify([ui.sort, ui.co, ui.tab, ui.role, ui.area, ui.posted, ui.q, [...ui.cats], [...ui.stages]]);
   if (key !== queueKey) { queueKey = key; queueShown = QUEUE_PAGE; }
   if (loadFailed) { $("queue").innerHTML = `<div class="empty"><strong>Couldn't load the job list</strong>Make sure jobs.json sits next to this page. If you opened the file directly, serve the folder instead (see the README).</div>`; return; }
-  const list = spreadOut(filtered(jobs).filter(j => ui.tab === "all" || j.status === ui.tab), false);  // every role shows; companies stay mixed
+  const inTab = filtered(jobs).filter(j => ui.tab === "all" || j.status === ui.tab);
+  const list = ui.sort === "new"
+    // Newest day first; within a day, roles with a real posting time beat ones only dated by when the radar found them.
+    ? inTab.sort((a, b) => sortTime(b).slice(0, 10).localeCompare(sortTime(a).slice(0, 10)) || !!b.postedAt - !!a.postedAt
+        || sortTime(b).localeCompare(sortTime(a)) || listRank(a) - listRank(b) || a.company.localeCompare(b.company))
+    : spreadOut(inTab, false);  // every role shows; companies stay mixed
   if (!jobs.length) { $("queue").innerHTML = `<div class="empty"><strong>No roles yet</strong>Run the daily workflow once (Actions → Daily job refresh → Run workflow) and reload.</div>`; return; }
   if (!list.length) { $("queue").innerHTML = `<div class="empty"><strong>Nothing here</strong>Try All US, All jobs, or clear "more filters".</div>`; return; }
   $("queue").innerHTML = list.slice(0, queueShown).map((j, i) => {
@@ -902,7 +912,8 @@ function renderAll() {
 }
 
 // ---------- Events ----------
-function saveUi() { store.ui = { tab: ui.tab, area: ui.area, role: ui.role }; saveStore(); }
+function saveUi() { store.ui = { tab: ui.tab, area: ui.area, role: ui.role, sort: ui.sort }; saveStore(); }
+$("sorts").addEventListener("click", e => { const b = e.target.closest("[data-sort]"); if (!b) return; ui.sort = b.dataset.sort; saveUi(); renderAll(); });
 $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; saveUi(); renderAll(); });
 $("cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; const c = b.dataset.cat; ui.cats.has(c) ? ui.cats.delete(c) : ui.cats.add(c); renderAll(); });
 $("q").addEventListener("input", e => { ui.q = e.target.value; renderAll(); });
