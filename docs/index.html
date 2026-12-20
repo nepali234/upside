@@ -50,9 +50,9 @@ body { background: var(--paper) var(--grain); color: var(--ink); font: 400 15px/
 a { color: inherit; }
 :focus-visible { outline: 1.5px dashed var(--graphite); outline-offset: 3px; border-radius: 6px; }
 
-.wrap { max-width: 920px; margin: 0 auto; padding-block: 56px 96px;
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 96px;
   padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 44px; }
+  display: grid; gap: 26px; }
 
 /* ---------- pencil primitives ---------- */
 .sk { position: relative; }
@@ -73,13 +73,13 @@ a { color: inherit; }
 header { display: grid; gap: 10px; }
 .note { font: 500 21px/1 var(--hand); color: var(--lead); }
 h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; color: var(--ink); }
-h1 { font-size: clamp(38px, 7vw, 56px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
 .underline { display: block; width: min(260px, 60%); height: 12px; margin-top: 2px; overflow: visible; }
 .underline path { fill: none; stroke: var(--graphite); stroke-width: 1.6; stroke-linecap: round; opacity: .75; }
 .sub { color: var(--lead); margin: 4px 0 0; max-width: 58ch; font-size: 16px; }
-.stats { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: baseline; margin-top: 18px; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: baseline; margin-top: 6px; }
 .stat { display: grid; gap: 0; }
-.stat b { font: 300 32px/1.1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat b { font: 300 24px/1.1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 13px; color: var(--lead); }
 .checked { margin-left: auto; font: 500 19px/1.2 var(--hand); color: var(--lead); align-self: end; }
 
@@ -148,9 +148,28 @@ h1 { font-size: clamp(38px, 7vw, 56px); font-weight: 600; letter-spacing: -0.035
 .toggle { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--lead); cursor: pointer; }
 .toggle input { accent-color: var(--graphite); }
 
+.pickers { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+.picker { display: grid; gap: 4px; }
+.picker .lbl { font-size: 13px; color: var(--lead); }
+.cats.big .chip { font-size: 15px; padding: 9px 14px; }
+.cats.big .chip::before { opacity: .22; }
+.cats.big .chip[aria-pressed="true"]::before { opacity: .9; border-width: 2px; }
+.cats.big .chip[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.chip .n { color: var(--lead); font-weight: 400; font-variant-numeric: tabular-nums; }
+.fold > summary { cursor: pointer; font: 600 24px/1.3 var(--hand); color: var(--graphite); list-style: none; padding: 6px 0; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "– "; }
+.fold[open] > summary { margin-bottom: 12px; }
+.fold.small > summary { font-size: 19px; padding: 0; color: var(--lead); }
+.fold.small > .cats { margin-top: 6px; align-items: center; }
+.place { color: var(--graphite); }
+.place.home { color: var(--ok); font-weight: 700; }
+.badge { font: 600 17px/1.1 var(--hand); color: var(--graphite); }
+
 /* ---------- list ---------- */
 .queue { display: grid; }
-.job { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 18px 2px; align-items: center; }
+.job { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 12px 2px; align-items: center; }
 .job-main { min-width: 0; display: grid; gap: 2px; }
 .job-title { font: 700 20px/1.3 var(--print); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .job-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -233,12 +252,12 @@ details.box[open] summary::before { content: "– "; }
 .co-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 600px) {
-  .wrap { padding-block: 36px 72px; gap: 36px; }
+  .wrap { padding-block: 20px 72px; gap: 22px; }
   .today { padding: 20px 18px 18px; }
   .job { grid-template-columns: 1fr; }
   .checked { margin-left: 0; width: 100%; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
-  .stat b { font-size: 26px; }
+  .stat b { font-size: 21px; }
   .stat span { font-size: 12px; }
   .checked { grid-column: 1 / -1; }
 }
@@ -253,19 +272,43 @@ details.box[open] summary::before { content: "– "; }
 
 <div class="wrap">
   <header>
-    <div class="note">software roles · seattle first, then the whole US</div>
     <h1>Upside Radar</h1>
-    <svg class="underline" viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 3, 110 10, 170 6 S 235 4, 257 7" filter="url(#rough2)"/></svg>
-    <p class="sub">Software roles across the United States at early companies (pre-seed to Series C), ranked by upside, with the Seattle area always first. Checked every morning. Place a few bets a day.</p>
+    <p class="sub">Seattle first. SDE and forward deployed jobs at your level, across the US. Checked every morning.</p>
     <div class="stats" aria-live="polite">
-      <div class="stat"><b id="s-new">–</b><span>to review</span></div>
+      <div class="stat"><b id="s-new">–</b><span>open jobs to review</span></div>
       <div class="stat"><b id="s-applied">–</b><span>applied</span></div>
       <div class="stat"><b id="s-int">–</b><span>interviewing</span></div>
-      <div class="stat"><b id="s-cos">–</b><span>early companies</span></div>
+      <div class="stat"><b id="s-home">–</b><span>in Seattle</span></div>
       <div class="checked" id="checked"></div>
     </div>
   </header>
 
+
+
+
+
+  <section class="controls" aria-label="Filters">
+    <div class="pickers">
+      <div class="picker"><span class="lbl">Where</span><div class="cats big" id="areas" role="group" aria-label="Where"></div></div>
+      <div class="picker"><span class="lbl">Role</span><div class="cats big" id="roles" role="group" aria-label="Role"></div></div>
+    </div>
+    <label class="field"><input type="search" id="q" placeholder="Search title, company or city" aria-label="Search jobs"></label>
+    <div class="cats" id="only-co" hidden></div>
+    <details class="fold small">
+      <summary>more filters<span id="more-on"></span></summary>
+      <div class="cats" id="posted" role="group" aria-label="Posted within"></div>
+      <div class="cats" id="tiers" role="group" aria-label="Company stage"></div>
+      <div class="cats" id="cats" role="group" aria-label="Sector"></div>
+    </details>
+    <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
+  </section>
+
+  <section class="queue" id="queue" aria-label="Jobs">
+    <div class="empty"><strong>Loading roles…</strong>Reading the latest job list.</div>
+  </section>
+
+  <details class="fold" id="f-today">
+    <summary>today's bets</summary>
   <section class="today sk" aria-labelledby="today-h">
     <div class="today-head">
       <div>
@@ -281,7 +324,9 @@ details.box[open] summary::before { content: "– "; }
     <div class="picks" id="picks"></div>
     <div class="spread" id="spread"></div>
   </section>
-
+  </details>
+  <details class="fold" id="f-seeded">
+    <summary>recently funded startups</summary>
   <section class="seeded sk" aria-labelledby="seeded-h">
     <div class="seeded-head">
       <div class="note">pre-IPO · hiring with fresh money</div>
@@ -307,8 +352,10 @@ details.box[open] summary::before { content: "– "; }
       <ul class="unnamed-list" id="unnamed"></ul>
     </details>
   </section>
-
-  <section class="seeded sk" id="top" aria-labelledby="top-h" hidden>
+  </details>
+  <details class="fold" id="f-top" hidden>
+    <summary>LinkedIn Top Startups</summary>
+  <section class="seeded sk" id="top" aria-labelledby="top-h">
     <div class="seeded-head">
       <div class="note">growing fast · pulling in talent</div>
       <h2 id="top-h"></h2>
@@ -318,27 +365,17 @@ details.box[open] summary::before { content: "– "; }
     <div class="seed-cos" id="top-cos"></div>
     <div id="top-more"></div>
   </section>
-
-  <section class="controls" aria-label="Filters">
-    <div class="tabs" id="views" role="group" aria-label="Which companies"></div>
-    <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
-    <div class="cats" id="cats" role="group" aria-label="Sector"></div>
-    <div class="row">
-      <label class="field"><input type="search" id="q" placeholder="Search title, company or city" aria-label="Search jobs"></label>
+  </details>
+  <details class="fold" id="f-cos">
+    <summary>the watchlist</summary>
+  <section aria-labelledby="cos-h">
+    <div class="section-head">
+      <h2 id="cos-h">The watchlist</h2>
+      <span class="note" style="font-size:19px">edit docs/companies.json to change it</span>
     </div>
-    <div class="cats" id="only-co" hidden></div>
-    <div class="row">
-      <div class="cats" id="areas" role="group" aria-label="Where"></div>
-    </div>
-    <div class="row">
-      <div class="cats" id="posted" role="group" aria-label="Posted within"></div>
-      <div class="cats" id="tiers" role="group" aria-label="Stage"></div>
-    </div>
+    <div class="cos" id="cos"></div>
   </section>
-
-  <section class="queue" id="queue" aria-label="Jobs">
-    <div class="empty"><strong>Loading roles…</strong>Reading the latest job list.</div>
-  </section>
+  </details>
 
   <details class="box sk dash">
     <summary>add a role you found yourself</summary>
@@ -360,13 +397,6 @@ details.box[open] summary::before { content: "– "; }
       <span class="msg" id="io-msg"></span></div>
   </details>
 
-  <section aria-labelledby="cos-h">
-    <div class="section-head">
-      <h2 id="cos-h">The watchlist</h2>
-      <span class="note" style="font-size:19px">edit docs/companies.json to change it</span>
-    </div>
-    <div class="cos" id="cos"></div>
-  </section>
 </div>
 
 <script>
@@ -396,18 +426,25 @@ let leadCos = [], unnamedLeads = [];
 let topList = null;  // "topList" in companies.json: a published ranking, names in rank order
 // "Posted within" narrows the list when asked; by default every open role shows.
 const POSTED = [["3", "3 days"], ["7", "week"], ["30", "month"], ["all", "any time"]];
+const caches = [];
+const memo = (fn) => { const m = new Map(); caches.push(m); return (k) => { if (!m.has(k)) m.set(k, fn(k)); return m.get(k); }; };
 // Where a role is. Seattle always comes first; the chips narrow the list to one area.
-const AREAS = [["all", "everywhere"], ["home", "Seattle area"], ["remote", "remote"], ["us", "rest of the US"]];
-const ui = { co: "", area: AREAS.some(([k]) => k === store.ui.area) ? store.ui.area : "all", tab: store.ui.tab || "new", cats: new Set(), view: store.ui.view === "other" ? "other" : "early", stages: new Set(store.ui.stages || []), q: "", open: new Set(),
-  posted: POSTED.some(([k]) => k === store.ui.posted) ? store.ui.posted : "all" };
+const AREAS = [["all", "All US"], ["home", "Seattle"], ["else", "Elsewhere"], ["remote", "Remote"]];
+const inArea = (j, k) => k === "all" || (k === "else" ? areaRank(j) > 0 : areaOf(j.location || "") === k);
+// What kind of job. FDE is told by the title; every other role the radar keeps is a software role.
+// A big bet is a startup with room to grow: early stage, on LinkedIn's Top Startups, or marked "wild" on the watchlist.
+const FDE = /forward[- ]deployed|\bFDE\b|deployed engineer/i;
+const ROLES = [["all", "All jobs"], ["sde", "SDE"], ["fde", "FDE"], ["bet", "Big bets"]];
+const isBigBet = memo((name) => { const c = companyOf(name); return isEarly(name) || (c.tier !== "safe" && c.category !== "Big tech" && (c.tier === "wild" || topRank(name) > 0)); });
+const inRole = (j, k) => k === "all" || (k === "bet" ? j.manual || isBigBet(j.company) : FDE.test(j.title) === (k === "fde"));
+const ui = { co: "", area: AREAS.some(([k]) => k === store.ui.area) ? store.ui.area : "all", role: ROLES.some(([k]) => k === store.ui.role) ? store.ui.role : "all", tab: store.ui.tab || "new", cats: new Set(), stages: new Set(), q: "", open: new Set(),
+  posted: "all" };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => /^https:\/\//i.test(u || "") ? u : "#";
 const fmtDate = (iso) => { if (!iso) return ""; const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
 // Thousands of roles get sorted on every tap, so answers about a company are worked out once and kept.
-const caches = [];
-const memo = (fn) => { const m = new Map(); caches.push(m); return (k) => { if (!m.has(k)) m.set(k, fn(k)); return m.get(k); }; };
 const forget = () => caches.forEach(m => m.clear());  // call after the data loads
 const companyOf = memo((name) => companies.find(c => c.name === name) || leadCos.find(c => c.name === name) || {});
 // Companies found through the Wider Net feed aren't on the watchlist: they get their own sector and tier.
@@ -415,7 +452,6 @@ const WIDER = "Wider net";
 const catOf = (name) => companyOf(name).category || WIDER;
 const catColor = (c) => CAT_COLORS[c] || "var(--c-other)";
 const STAGE_FILTERS = [["seed", "pre-seed & seed"], ["A", "Series A"], ["B", "Series B"], ["C", "Series C"], ["unknown", "stage unknown"]];
-const VIEWS = [["early", "Early bets"], ["other", "Everything else"]];
 // ---------- Fresh seed money: startups that raised a seed or pre-seed round recently ----------
 // "seed": {"round": "$15M seed", "date": "2026-05"} in companies.json. Recent seed money means
 // the company is early (equity has room to grow) and is hiring with the new cash.
@@ -625,11 +661,11 @@ function renderToday(jobs) {
 const isVisible = (j) => j.open !== false || PLACED.includes(j.status);
 
 function renderStats(jobs) {
-  const by = (s) => jobs.filter(j => j.status === s && (s !== "new" || (j.open !== false && isEarlyJob(j)))).length;
+  const by = (s) => jobs.filter(j => j.status === s && (s !== "new" || j.open !== false)).length;
   $("s-new").textContent = by("new");
   $("s-applied").textContent = by("applied");
   $("s-int").textContent = by("interviewing");
-  $("s-cos").textContent = companies.filter(c => isEarly(c.name)).length + leadCos.filter(c => isEarly(c.name)).length;
+  $("s-home").textContent = jobs.filter(j => j.status === "new" && j.open !== false && !areaRank(j)).length;
   let t = updatedAt ? `checked ${fmtDate(updatedAt)}` : "";
   if (boardErrors.length) t += ` · ${boardErrors.length} board${boardErrors.length > 1 ? "s" : ""} unreachable`;
   $("checked").textContent = t;
@@ -637,16 +673,17 @@ function renderStats(jobs) {
 }
 
 // Every filter except the status tab. The tab counts use it too, so their numbers match the list.
-function filtered(jobs) {
+// "skip" leaves one filter out, so each chip can show how many jobs picking it would give.
+function filtered(jobs, skip) {
   const q = ui.q.trim().toLowerCase();
   return jobs
     .filter(isVisible)
     .filter(j => !ui.cats.size || ui.cats.has(catOf(j.company)))
     .filter(j => !ui.co || j.company === ui.co)
-    .filter(j => ui.area === "all" || areaOf(j.location || "") === ui.area)
+    .filter(j => skip === "area" || inArea(j, ui.area))
+    .filter(j => skip === "role" || inRole(j, ui.role))
     .filter(j => !q || (j.title + " " + j.company).toLowerCase().includes(q) || (j.location || "").toLowerCase().includes(q))
-    .filter(j => (ui.view === "early") === Boolean(isEarlyJob(j)))
-    .filter(j => ui.view !== "early" || !ui.stages.size || ui.stages.has(stageKey(j.company)))
+    .filter(j => !ui.stages.size || ui.stages.has(stageKey(j.company)))
     // Recent first. Roles you've applied to stay visible however old, so your history never vanishes.
     .filter(j => ui.posted === "all" || PLACED.includes(j.status) || (seenDays(j) ?? 0) <= Number(ui.posted));
 }
@@ -662,15 +699,17 @@ function renderTabs(jobs) {
     `<button class="chip" data-cat="${esc(c)}" aria-pressed="${ui.cats.has(c)}"><span class="dot" style="background:${catColor(c)}"></span>${esc(c)}</button>`).join("");
   $("only-co").hidden = !ui.co;
   $("only-co").innerHTML = ui.co ? `<button class="chip" data-clear aria-pressed="true">only ${esc(ui.co)} ✕</button>` : "";
-  $("areas").innerHTML = `<span class="msg">where</span>` + AREAS.map(([k, l]) =>
-    `<button class="chip" data-area="${k}" aria-pressed="${ui.area === k}">${l}</button>`).join("");
+  const inTab = (j) => ui.tab === "all" || j.status === ui.tab;
+  const forArea = filtered(jobs, "area").filter(inTab), forRole = filtered(jobs, "role").filter(inTab);
+  $("areas").innerHTML = AREAS.map(([k, l]) =>
+    `<button class="chip" data-area="${k}" aria-pressed="${ui.area === k}">${l} <span class="n">${forArea.filter(j => inArea(j, k)).length}</span></button>`).join("");
+  $("roles").innerHTML = ROLES.map(([k, l]) =>
+    `<button class="chip" data-role="${k}" aria-pressed="${ui.role === k}">${l} <span class="n">${forRole.filter(j => inRole(j, k)).length}</span></button>`).join("");
+  const on = ui.cats.size + ui.stages.size + (ui.posted !== "all");
+  $("more-on").textContent = on ? ` (${on} on)` : "";
   $("posted").innerHTML = `<span class="msg">posted within</span>` + POSTED.map(([k, l]) =>
     `<button class="chip" data-posted="${k}" aria-pressed="${ui.posted === k}">${l}</button>`).join("");
-  const shown = jobs.filter(isVisible).filter(j => j.status !== "skipped");
-  $("views").innerHTML = VIEWS.map(([k, l]) =>
-    `<button class="tab" data-view="${k}" aria-pressed="${ui.view === k}">${l}<span class="n">${shown.filter(j => (k === "early") === Boolean(isEarlyJob(j))).length}</span></button>`).join("");
-  $("tiers").innerHTML = ui.view !== "early" ? `<span class="msg">big, late-stage and unverified companies: never in today's bets</span>` :
-    `<span class="msg">stage</span>` + STAGE_FILTERS.map(([k, l]) =>
+  $("tiers").innerHTML = `<span class="msg">company stage</span>` + STAGE_FILTERS.map(([k, l]) =>
     `<button class="chip" data-stage="${k}" aria-pressed="${ui.stages.has(k)}">${l}</button>`).join("");
 }
 
@@ -678,12 +717,12 @@ function renderTabs(jobs) {
 const QUEUE_PAGE = 60;
 let queueShown = QUEUE_PAGE, queueKey = "";
 function renderQueue(jobs) {
-  const key = JSON.stringify([ui.co, ui.tab, ui.view, ui.area, ui.posted, ui.q, [...ui.cats], [...ui.stages]]);
+  const key = JSON.stringify([ui.co, ui.tab, ui.role, ui.area, ui.posted, ui.q, [...ui.cats], [...ui.stages]]);
   if (key !== queueKey) { queueKey = key; queueShown = QUEUE_PAGE; }
   if (loadFailed) { $("queue").innerHTML = `<div class="empty"><strong>Couldn't load the job list</strong>Make sure jobs.json sits next to this page. If you opened the file directly, serve the folder instead (see the README).</div>`; return; }
   const list = spreadOut(filtered(jobs).filter(j => ui.tab === "all" || j.status === ui.tab), false);  // every role shows; companies stay mixed
   if (!jobs.length) { $("queue").innerHTML = `<div class="empty"><strong>No roles yet</strong>Run the daily workflow once (Actions → Daily job refresh → Run workflow) and reload.</div>`; return; }
-  if (!list.length) { $("queue").innerHTML = `<div class="empty"><strong>Nothing here</strong>Try a longer "posted within", another tab, or clear the filters.</div>`; return; }
+  if (!list.length) { $("queue").innerHTML = `<div class="empty"><strong>Nothing here</strong>Try All US, All jobs, or clear "more filters".</div>`; return; }
   $("queue").innerHTML = list.slice(0, queueShown).map((j, i) => {
     if (j.fold) return `<button type="button" class="more-co" data-co="${esc(j.company)}">${j.fold > 0 ? `+ ${j.fold} more from ${esc(j.company)}` : `show fewer from ${esc(j.company)}`}</button>`;
     const when = j.status !== "new" && j.statusAt ? `${j.status} ${fmtDate(j.statusAt)}` : "";
@@ -691,7 +730,7 @@ function renderQueue(jobs) {
       <div class="job-main">
         ${coLine(j.company)}
         <a class="job-title" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>
-        <div class="job-meta"><span title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>${postedTag(j)}${upsideTag(j.company)}${topTag(j.company)}${backedTag(j.company)}${when ? `<span class="when">${esc(when)}</span>` : ""}</div>
+        <div class="job-meta"><span class="place ${areaRank(j) ? "" : "home"}" title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>${FDE.test(j.title) ? `<span class="badge">FDE</span>` : ""}${isBigBet(j.company) ? `<span class="badge">big bet</span>` : ""}${postedTag(j)}${upsideTag(j.company)}${topTag(j.company)}${backedTag(j.company)}${when ? `<span class="when">${esc(when)}</span>` : ""}</div>
       </div>
       <div class="job-act marks" role="group" aria-label="Status for ${esc(j.title)}">
         ${MARKS.map(([k, l]) => `<button type="button" class="mark ${k}" data-id="${esc(j.id)}" data-set="${k}" aria-pressed="${j.status === k}">${l}</button>`).join("")}
@@ -706,6 +745,8 @@ function renderQueue(jobs) {
 // within each round. Past PER_COMPANY roles, a company's rest is folded behind a
 // "+ N more" button (nothing is dropped). Searching unfolds everything.
 const PER_COMPANY = 2;
+// Seattle first, then companies marked "pin": true in companies.json, then remote, then the rest of the US.
+const listRank = (j) => areaRank(j) && companyOf(j.company).pin ? 0.5 : areaRank(j);
 function spreadOut(jobs, fold) {
   const byNewest = (a, b) => sortTime(b).localeCompare(sortTime(a));
   const groups = {};
@@ -714,7 +755,7 @@ function spreadOut(jobs, fold) {
   Object.values(groups).forEach(g => g.sort(byNewest));
   const ranked = [];
   Object.values(groups).forEach(g => g.forEach((j, k) => ranked.push({ j, k })));
-  ranked.sort((a, b) => areaRank(a.j) - areaRank(b.j) || a.k - b.k || jobPts(b.j) - jobPts(a.j) || byNewest(a.j, b.j) || a.j.company.localeCompare(b.j.company));
+  ranked.sort((a, b) => listRank(a.j) - listRank(b.j) || a.k - b.k || jobPts(b.j) - jobPts(a.j) || byNewest(a.j, b.j) || a.j.company.localeCompare(b.j.company));
   if (!fold) return ranked.map(r => r.j);
   const out = [];
   for (const { j, k } of ranked) {
@@ -830,7 +871,7 @@ const TOP_VIEWS = [["all", "all 50"], ["open", "has roles for you"], ["home", "r
 const TOP_PAGE = 10;
 let topView = "all", topAll = false;
 function renderTop(jobs) {
-  $("top").hidden = !topList;
+  $("f-top").hidden = !topList;
   if (!topList) return;
   $("top-h").textContent = topList.name;
   $("top-src").href = safeUrl(topList.url);
@@ -861,7 +902,7 @@ function renderAll() {
 }
 
 // ---------- Events ----------
-function saveUi() { store.ui = { tab: ui.tab, area: ui.area, posted: ui.posted, view: ui.view, stages: [...ui.stages] }; saveStore(); }
+function saveUi() { store.ui = { tab: ui.tab, area: ui.area, role: ui.role }; saveStore(); }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; ui.tab = b.dataset.tab; saveUi(); renderAll(); });
 $("cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; const c = b.dataset.cat; ui.cats.has(c) ? ui.cats.delete(c) : ui.cats.add(c); renderAll(); });
 $("q").addEventListener("input", e => { ui.q = e.target.value; renderAll(); });
@@ -871,14 +912,14 @@ $("top-more").addEventListener("click", e => { if (e.target.closest("button")) {
 $("top-cos").addEventListener("click", e => {
   const b = e.target.closest("[data-co]"); if (!b) return;
   // Show exactly that company's open roles: clear whatever else was narrowing the list.
-  Object.assign(ui, { co: b.dataset.co, tab: "new", view: isEarly(b.dataset.co) ? "early" : "other", area: "all", posted: "all", q: "" });
+  Object.assign(ui, { co: b.dataset.co, tab: "new", role: "all", area: "all", posted: "all", q: "" });
   ui.cats.clear(); ui.stages.clear(); $("q").value = "";
   saveUi(); renderAll(); $("only-co").scrollIntoView({ block: "start" });
 });
 $("only-co").addEventListener("click", e => { if (e.target.closest("[data-clear]")) { ui.co = ""; renderAll(); } });
 $("areas").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if (!b) return; ui.area = b.dataset.area; saveUi(); renderAll(); });
 $("tiers").addEventListener("click", e => { const b = e.target.closest("[data-stage]"); if (!b) return; const t = b.dataset.stage; ui.stages.has(t) ? ui.stages.delete(t) : ui.stages.add(t); saveUi(); renderAll(); });
-$("views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return; ui.view = b.dataset.view; saveUi(); renderAll(); });
+$("roles").addEventListener("click", e => { const b = e.target.closest("[data-role]"); if (!b) return; ui.role = b.dataset.role; saveUi(); renderAll(); });
 // Circle a mark to set it; tap the circled one again to clear it.
 $("queue").addEventListener("click", e => {
   if (e.target.closest("#queue-more")) { queueShown += QUEUE_PAGE; renderAll(); return; }

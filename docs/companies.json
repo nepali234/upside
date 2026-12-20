@@ -1,6 +1,6 @@
 {
   "filters": {
-    "title_include": "software|developer|\\bSDE\\b|\\bSWE\\b|back[- ]?end|full[- ]?stack|platform engineer|infrastructure engineer|infrastructure systems|cloud engineer|\\bSRE\\b|site reliability|member of technical staff|forward deployed|founding engineer|\\bAI engineer|data engineer|embedded|autonomy",
+    "title_include": "software|developer|\\bSDE\\b|\\bSWE\\b|back[- ]?end|full[- ]?stack|platform engineer|infrastructure engineer|infrastructure systems|cloud engineer|\\bSRE\\b|site reliability|member of technical staff|forward[- ]deployed|\\bFDE\\b|deployed engineer|founding engineer|\\bAI engineer|data engineer|embedded|autonomy",
     "title_exclude": "senior|\\bsr\\.?\\b|(?<!technical )staff|principal|\\blead\\b|manager|director|\\bhead\\b|chief|intern|research scientist|\\bIII\\b|\\bIV\\b|architect|\\bvp\\b|technician|\\bph\\.?\\s?d\\b|active clearance",
     "description_exclude": "(?:(?:\\b(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)\\s*\\+|\\b(?:at least|a minimum of|minimum of|minimum)\\s+(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)|\\b(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)\\s*(?:-|–|to)\\s*\\d+|\\b(?:[4-9]|1[0-9]|four|five|six|seven|eight|nine|ten)\\s+or more)\\s*\\+?\\s*(?:\\(\\d+\\)\\s*)?years?\\b[^.;]{0,40}?\\b(?:experience|building|developing|working|writing|shipping|designing|professional|industry|engineering))|(?:\\b(?:possess|hold|have)\\b(?:(?!obtain|eligib)[^.;]){0,25}\\bactive\\b(?:u\\.s\\.|[^.;]){0,40}\\bclearance|\\b(?:active|current)\\s+(?:u\\.?s\\.?\\s+)?(?:ts|top secret|secret|ts/sci)[^.;]{0,25}clearance\\s+(?:is\\s+)?required|\\bclearance is required)|(?:\\bph\\.?\\s?d\\.?\\b[^.;]{0,60}\\brequired\\b|\\brequires? a ph\\.?\\s?d\\b|\\bmust have a ph\\.?\\s?d\\b)",
     "location_scope": "us",
@@ -61,7 +61,7 @@
     { "name": "Zap Energy", "stage": "late", "category": "Energy", "tier": "wild", "hq": "Everett, WA",
       "why": "A smaller, simpler approach to fusion, built in the Seattle area.",
       "careersUrl": "https://www.zapenergy.com/careers", "board": "link", "slug": "zap-energy" },
-    { "name": "Crusoe", "stage": "late", "category": "AI infrastructure", "tier": "wild", "hq": "Denver, CO",
+    { "name": "Crusoe", "pin": true, "stage": "late", "category": "AI infrastructure", "tier": "wild", "hq": "Denver, CO",
       "why": "Builds and runs AI data centers sited next to cheap energy.",
       "careersUrl": "https://jobs.ashbyhq.com/crusoe", "board": "ashby", "slug": "crusoe" },
     { "name": "Baseten", "stage": "late", "category": "AI infrastructure", "tier": "wild", "hq": "San Francisco, CA",
@@ -358,7 +358,7 @@
     { "name": "Cognition", "stage": "late", "category": "Developer tools", "tier": "middle", "hq": "San Francisco, CA",
       "why": "Makes Devin, the AI software engineer.",
       "careersUrl": "https://jobs.ashbyhq.com/cognition", "board": "ashby", "slug": "cognition", "aliases": ["Cognition AI"] },
-    { "name": "Listen Labs", "stage": "late", "category": "AI apps", "tier": "middle", "hq": "San Francisco, CA",
+    { "name": "Listen Labs", "stage": "late", "category": "AI apps", "tier": "safe", "hq": "San Francisco, CA",
       "why": "AI that runs customer interviews. Salesforce agreed to buy it in Sept 2026.",
       "careersUrl": "https://jobs.ashbyhq.com/listenlabs", "board": "ashby", "slug": "listenlabs" },
     { "name": "Actively", "category": "AI apps", "tier": "wild", "hq": "New York, NY",

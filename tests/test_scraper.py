@@ -27,7 +27,7 @@ class FilterTests(unittest.TestCase):
     def test_keeps_right_level_software_roles(self):
         for t in ["Software Engineer", "Software Engineer II", "Backend Engineer, Core Technology",
                   "Member of Technical Staff - Systems", "2027 Early Career Software Engineer",
-                  "Software Development Engineer - New Graduate", "Forward Deployed Engineer",
+                  "Software Development Engineer - New Graduate", "Forward Deployed Engineer", "Forward-Deployed Engineer", "FDE, Healthcare", "Deployed Engineer",
                   "Site Reliability Engineer", "Embedded Software Engineer, Validation", "Autonomy Zip Perception SWE"]:
             self.assertTrue(self.keep(t), t)
 
