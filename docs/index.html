@@ -429,8 +429,8 @@ const POSTED = [["3", "3 days"], ["7", "week"], ["30", "month"], ["all", "any ti
 const caches = [];
 const memo = (fn) => { const m = new Map(); caches.push(m); return (k) => { if (!m.has(k)) m.set(k, fn(k)); return m.get(k); }; };
 // Where a role is. Seattle always comes first; the chips narrow the list to one area.
-const AREAS = [["all", "All US"], ["home", "Seattle"], ["else", "Elsewhere"], ["remote", "Remote"]];
-const inArea = (j, k) => k === "all" || (k === "else" ? areaRank(j) > 0 : areaOf(j.location || "") === k);
+const AREAS = [["all", "All US"], ["home", "Seattle"], ["remote", "Remote"]];
+const inArea = (j, k) => k === "all" || areaOf(j.location || "") === k;
 // What kind of job. FDE is told by the title; every other role the radar keeps is a software role.
 // A big bet is a startup with room to grow: early stage, on LinkedIn's Top Startups, or marked "wild" on the watchlist.
 const FDE = /forward[- ]deployed|\bFDE\b|deployed engineer/i;
