@@ -210,7 +210,7 @@ details.box[open] summary::before { content: "– "; }
 .seed-co.has-roles .ft span { color: var(--ok); }
 .seed-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .seed-co .acts2 { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 13px; margin-top: 2px; }
-.seed-co .acts2 a, .linkish { color: var(--ink); font-weight: 500; text-decoration: none; background: none; border: 0; padding: 0; font-size: 13px; cursor: pointer; font-family: var(--sans); }
+.seed-co .acts2 a, .linkish { color: var(--ink); font-weight: 500; text-decoration: none; background: none; border: 0; padding: 0; font-size: 13px; text-align: left; cursor: pointer; font-family: var(--sans); }
 .seed-co .acts2 a:hover, .linkish:hover { text-decoration: underline; }
 .seed-co .src { font-size: 12px; color: var(--lead); overflow-wrap: anywhere; }
 .seed-co.reached { opacity: .55; }
@@ -308,6 +308,17 @@ details.box[open] summary::before { content: "– "; }
     </details>
   </section>
 
+  <section class="seeded sk" id="top" aria-labelledby="top-h" hidden>
+    <div class="seeded-head">
+      <div class="note">growing fast · pulling in talent</div>
+      <h2 id="top-h"></h2>
+      <p>The 50 U.S. startups LinkedIn ranked highest for growth, job interest and hiring talent. Their roles are checked every morning like everyone else's. Tap a role count to see them in the list. <a id="top-src" target="_blank" rel="noopener">See LinkedIn's list ↗</a></p>
+    </div>
+    <div class="cats" id="top-view" role="group" aria-label="Which top startups"></div>
+    <div class="seed-cos" id="top-cos"></div>
+    <div id="top-more"></div>
+  </section>
+
   <section class="controls" aria-label="Filters">
     <div class="tabs" id="views" role="group" aria-label="Which companies"></div>
     <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
@@ -315,6 +326,7 @@ details.box[open] summary::before { content: "– "; }
     <div class="row">
       <label class="field"><input type="search" id="q" placeholder="Search title, company or city" aria-label="Search jobs"></label>
     </div>
+    <div class="cats" id="only-co" hidden></div>
     <div class="row">
       <div class="cats" id="areas" role="group" aria-label="Where"></div>
     </div>
@@ -381,11 +393,12 @@ function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(stor
 let boardJobs = [], companies = [], backers = {}, updatedAt = null, boardErrors = [], loadFailed = false;
 // From discover.py (docs/leads.json): newly seeded startups found in funding news, not on the watchlist.
 let leadCos = [], unnamedLeads = [];
+let topList = null;  // "topList" in companies.json: a published ranking, names in rank order
 // "Posted within" narrows the list when asked; by default every open role shows.
 const POSTED = [["3", "3 days"], ["7", "week"], ["30", "month"], ["all", "any time"]];
 // Where a role is. Seattle always comes first; the chips narrow the list to one area.
 const AREAS = [["all", "everywhere"], ["home", "Seattle area"], ["remote", "remote"], ["us", "rest of the US"]];
-const ui = { area: AREAS.some(([k]) => k === store.ui.area) ? store.ui.area : "all", tab: store.ui.tab || "new", cats: new Set(), view: store.ui.view === "other" ? "other" : "early", stages: new Set(store.ui.stages || []), q: "", open: new Set(),
+const ui = { co: "", area: AREAS.some(([k]) => k === store.ui.area) ? store.ui.area : "all", tab: store.ui.tab || "new", cats: new Set(), view: store.ui.view === "other" ? "other" : "early", stages: new Set(store.ui.stages || []), q: "", open: new Set(),
   posted: POSTED.some(([k]) => k === store.ui.posted) ? store.ui.posted : "all" };
 
 const $ = (id) => document.getElementById(id);
@@ -482,6 +495,8 @@ const betLabel = (name) => isEarly(name) ? `${STAGE_LABEL[roundOf(name).stage] |
 // Same idea as norm_name() in scraper.py: "WhatNot" and "Whatnot, Inc." are one company.
 const normName = (n) => String(n || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/^the |\b(inc|llc|corp|corporation|company|co)\b/g, " ").split(/\s+/).filter(Boolean).join(" ");
 const backerOf = (name) => { const k = normName(name); const hit = Object.keys(backers).find(b => normName(b) === k); return hit ? backers[hit] : ""; };
+const topRank = memo((name) => topList ? topList.companies.indexOf(name) + 1 : 0);  // 0 = not on it
+const topTag = (name) => topRank(name) ? `<span class="when" title="${esc(topList.name)}">LinkedIn #${topRank(name)}</span>` : "";
 const backedTag = (name) => { const b = backerOf(name); return b ? `<span class="backed" title="Top investors in this company">backed by ${esc(b)}</span>` : ""; };
 // ---------- Where: Seattle first, then remote, then the rest of the US ----------
 // The area's regex is filters.location_home in companies.json, the same one the scraper uses.
@@ -627,6 +642,7 @@ function filtered(jobs) {
   return jobs
     .filter(isVisible)
     .filter(j => !ui.cats.size || ui.cats.has(catOf(j.company)))
+    .filter(j => !ui.co || j.company === ui.co)
     .filter(j => ui.area === "all" || areaOf(j.location || "") === ui.area)
     .filter(j => !q || (j.title + " " + j.company).toLowerCase().includes(q) || (j.location || "").toLowerCase().includes(q))
     .filter(j => (ui.view === "early") === Boolean(isEarlyJob(j)))
@@ -644,6 +660,8 @@ function renderTabs(jobs) {
   const cats = [...new Set(companies.map(c => c.category).concat(WIDER))].filter(c => withJobs.has(c) || ui.cats.has(c));
   $("cats").innerHTML = cats.map(c =>
     `<button class="chip" data-cat="${esc(c)}" aria-pressed="${ui.cats.has(c)}"><span class="dot" style="background:${catColor(c)}"></span>${esc(c)}</button>`).join("");
+  $("only-co").hidden = !ui.co;
+  $("only-co").innerHTML = ui.co ? `<button class="chip" data-clear aria-pressed="true">only ${esc(ui.co)} ✕</button>` : "";
   $("areas").innerHTML = `<span class="msg">where</span>` + AREAS.map(([k, l]) =>
     `<button class="chip" data-area="${k}" aria-pressed="${ui.area === k}">${l}</button>`).join("");
   $("posted").innerHTML = `<span class="msg">posted within</span>` + POSTED.map(([k, l]) =>
@@ -660,7 +678,7 @@ function renderTabs(jobs) {
 const QUEUE_PAGE = 60;
 let queueShown = QUEUE_PAGE, queueKey = "";
 function renderQueue(jobs) {
-  const key = JSON.stringify([ui.tab, ui.view, ui.area, ui.posted, ui.q, [...ui.cats], [...ui.stages]]);
+  const key = JSON.stringify([ui.co, ui.tab, ui.view, ui.area, ui.posted, ui.q, [...ui.cats], [...ui.stages]]);
   if (key !== queueKey) { queueKey = key; queueShown = QUEUE_PAGE; }
   if (loadFailed) { $("queue").innerHTML = `<div class="empty"><strong>Couldn't load the job list</strong>Make sure jobs.json sits next to this page. If you opened the file directly, serve the folder instead (see the README).</div>`; return; }
   const list = spreadOut(filtered(jobs).filter(j => ui.tab === "all" || j.status === ui.tab), false);  // every role shows; companies stay mixed
@@ -673,7 +691,7 @@ function renderQueue(jobs) {
       <div class="job-main">
         ${coLine(j.company)}
         <a class="job-title" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a>
-        <div class="job-meta"><span title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>${postedTag(j)}${upsideTag(j.company)}${backedTag(j.company)}${when ? `<span class="when">${esc(when)}</span>` : ""}</div>
+        <div class="job-meta"><span title="${esc(j.location || "")}">${esc(shortLoc(j.location))}</span>${postedTag(j)}${upsideTag(j.company)}${topTag(j.company)}${backedTag(j.company)}${when ? `<span class="when">${esc(when)}</span>` : ""}</div>
       </div>
       <div class="job-act marks" role="group" aria-label="Status for ${esc(j.title)}">
         ${MARKS.map(([k, l]) => `<button type="button" class="mark ${k}" data-id="${esc(j.id)}" data-set="${k}" aria-pressed="${j.status === k}">${l}</button>`).join("")}
@@ -807,9 +825,39 @@ function renderSeeded(jobs) {
   $("unnamed").innerHTML = unnamedLeads.map(u => `<li><a href="${esc(safeUrl(u.sourceUrl))}" target="_blank" rel="noopener">${esc(u.sourceTitle)}</a> · ${esc([u.amount, u.stage].filter(Boolean).join(" "))}, ${esc(fmtDate(u.date))}</li>`).join("");
 }
 
+// ---------- LinkedIn Top Startups: a published ranking, with the roles the radar found at each ----------
+const TOP_VIEWS = [["all", "all 50"], ["open", "has roles for you"], ["home", "roles in Seattle"]];
+const TOP_PAGE = 10;
+let topView = "all", topAll = false;
+function renderTop(jobs) {
+  $("top").hidden = !topList;
+  if (!topList) return;
+  $("top-h").textContent = topList.name;
+  $("top-src").href = safeUrl(topList.url);
+  const open = {};
+  jobs.forEach(j => { if (topRank(j.company) && j.open !== false && j.status === "new") (open[j.company] = open[j.company] || []).push(j); });
+  const rows = topList.companies.map((name, i) => {
+    const mine = open[name] || [];
+    return { name, rank: i + 1, c: companyOf(name), n: mine.length, home: mine.filter(j => !areaRank(j)).length };
+  });
+  const fits = { all: () => true, open: r => r.n, home: r => r.home };
+  $("top-view").innerHTML = TOP_VIEWS.map(([k, l]) =>
+    `<button class="chip" data-view="${k}" aria-pressed="${topView === k}">${l}${k === "all" ? "" : ` · ${rows.filter(fits[k]).length}`}</button>`).join("");
+  const shown = rows.filter(fits[topView]);
+  $("top-cos").innerHTML = (topAll ? shown : shown.slice(0, TOP_PAGE)).map(r => `<article class="seed-co sk soft ${r.n ? "has-roles" : ""}">
+      <span class="co-line" style="margin:0"><span class="dot" style="background:${catColor(r.c.category)}"></span>#${r.rank} · ${esc(r.c.category || "")}</span>
+      <span class="nm">${esc(r.name)}</span>
+      <span class="src">${esc(r.c.hq || "")}</span>
+      <span class="src">${esc(r.c.why || "")}</span>
+      <div class="ft">${r.n ? `<button type="button" class="linkish" data-co="${esc(r.name)}">${r.n} role${r.n > 1 ? "s" : ""}${r.home ? ` · ${r.home} in Seattle` : ""} ↓</button>`
+        : `<span>${r.c.board === "link" ? "check by hand" : "no matching role"}</span>`}<a href="${esc(safeUrl(r.c.careersUrl))}" target="_blank" rel="noopener">${esc(r.c.linkLabel || "Careers")} ↗</a></div>
+    </article>`).join("") || `<div class="empty"><strong>None right now</strong>Roles are checked again every morning.</div>`;
+  $("top-more").innerHTML = shown.length > TOP_PAGE ? `<button type="button" class="more-co">${topAll ? "show fewer" : `show all ${shown.length}`}</button>` : "";
+}
+
 function renderAll() {
   const jobs = allJobs();
-  renderToday(jobs); renderSeeded(jobs); renderStats(jobs); renderTabs(jobs); renderQueue(jobs); renderCompanies(jobs);
+  renderToday(jobs); renderSeeded(jobs); renderTop(jobs); renderStats(jobs); renderTabs(jobs); renderQueue(jobs); renderCompanies(jobs);
 }
 
 // ---------- Events ----------
@@ -818,6 +866,16 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab
 $("cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; const c = b.dataset.cat; ui.cats.has(c) ? ui.cats.delete(c) : ui.cats.add(c); renderAll(); });
 $("q").addEventListener("input", e => { ui.q = e.target.value; renderAll(); });
 $("posted").addEventListener("click", e => { const b = e.target.closest("[data-posted]"); if (!b) return; ui.posted = b.dataset.posted; saveUi(); renderAll(); });
+$("top-view").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) { topView = b.dataset.view; topAll = false; renderAll(); } });
+$("top-more").addEventListener("click", e => { if (e.target.closest("button")) { topAll = !topAll; renderAll(); } });
+$("top-cos").addEventListener("click", e => {
+  const b = e.target.closest("[data-co]"); if (!b) return;
+  // Show exactly that company's open roles: clear whatever else was narrowing the list.
+  Object.assign(ui, { co: b.dataset.co, tab: "new", view: isEarly(b.dataset.co) ? "early" : "other", area: "all", posted: "all", q: "" });
+  ui.cats.clear(); ui.stages.clear(); $("q").value = "";
+  saveUi(); renderAll(); $("only-co").scrollIntoView({ block: "start" });
+});
+$("only-co").addEventListener("click", e => { if (e.target.closest("[data-clear]")) { ui.co = ""; renderAll(); } });
 $("areas").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if (!b) return; ui.area = b.dataset.area; saveUi(); renderAll(); });
 $("tiers").addEventListener("click", e => { const b = e.target.closest("[data-stage]"); if (!b) return; const t = b.dataset.stage; ui.stages.has(t) ? ui.stages.delete(t) : ui.stages.add(t); saveUi(); renderAll(); });
 $("views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return; ui.view = b.dataset.view; saveUi(); renderAll(); });
@@ -891,6 +949,7 @@ $("import").addEventListener("change", async e => {
     boardJobs = jobsData.jobs || []; updatedAt = jobsData.updatedAt; boardErrors = jobsData.errors || [];
     companies = coData.companies || [];
     backers = coData.backers || {};
+    topList = coData.topList || null;
     if (coData.filters && coData.filters.location_home) AREA = new RegExp(coData.filters.location_home, "i");
   } catch (e) { loadFailed = true; }
   try {  // optional: written by discover.py

@@ -28,6 +28,7 @@ No AI, no servers, no accounts. It runs free on GitHub Actions and GitHub Pages.
 - **Early bets / Everything else:** the list opens on early companies. Late-stage (Series D and up, public, acquired, or valued in the billions), big tech, and feed finds we know nothing about sit under **Everything else** and never appear in today's bets.
 - **Seed Finder (`discover.py`):** every morning it reads funding news (GeekWire's funding and seed-round feeds for Seattle, and FinSMEs' USA feed for the rest of the country, set in `news` in `companies.json`), keeps private companies that just raised any round before going public (pre-seed, seed, Series A, B, C and later), and looks for each one's job board on Greenhouse, Ashby and Lever. Boards it finds are read like any watchlist company, so their roles show up on their own. Results go to `docs/leads.json`. The first run reads about 40 pages of each GeekWire feed to catch up on older rounds. FinSMEs only ever serves its newest 30 stories, so the nationwide list grows day by day from when it was added.
 - **Recently funded startups:** its own section right under Today's bets, for pre-IPO stock. It lists every new open role at a recently funded private company (it ignores the list filters, so none get missed), each with **copy note**. Below that, **Email them** lists every funded company with no open posting here, newest funding first: no posting doesn't mean no hiring, so email them directly. Each card has the round, the careers page, the funding story (**news ↗**, which usually names the founders), **copy note** (your outreach note, filled in for that company) and **mark reached** to track who you've emailed. Views: Seattle, not contacted (the default); all US, not contacted; all; found in news. Funding stories where the company's name couldn't be read are listed at the bottom so you can check them by hand.
+- **LinkedIn Top Startups:** LinkedIn's yearly ranking of 50 U.S. startups, in rank order, with the roles the radar found at each. Chips narrow it to companies with roles for you, or with roles in Seattle. Tap a role count to see just that company in the list. Their roles also carry a **LinkedIn #N** tag.
 - **Streak:** days in a row you hit your quota. Use **−** and **+** to change the quota (1–10).
 - **Spread:** where your bets have gone by sector, with a warning if more than half land in one.
 - **The list:** every open role, spread out so no company floods it: each company's newest role first, then everyone's second role, and so on, with freshly seeded startups first in each round. Every role is in it, 60 at a time with a **show more** button. Roles posted in the last 3 days are tagged **just posted**. Mark each one by circling **applied**, **interview** or **skip**, and tap again to clear it.
@@ -140,6 +141,7 @@ tests/test_discover.py Seed Finder tests with fake news feeds and fake boards
   "news": [{ "name": "FinSMEs USA", "url": "https://...", "area": "us", "backfillPages": 1 }],  // area "us" = only covers US companies
   "feeds": [{ "name": "Simplify New Grad", "type": "simplify", "url": "https://raw.githubusercontent.com/..." },
             { "name": "Hacker News Who's Hiring", "type": "hn", "url": "https://hn.algolia.com/api/v1" }],
+  "topList": { "name": "LinkedIn Top Startups 2026", "date": "2026-10", "url": "https://...", "companies": ["Anthropic", "Mercor"] },  // names in rank order; each must be in "companies"
   "backers": { "K2 Space": "Kleiner Perkins, Lightspeed" },   // badge text per company
   "companies": [{
     "name": "Baseten",                 // display name; also the join key used by jobs.json "company"
@@ -223,6 +225,7 @@ Minimal, Apple-like layout drawn as if in pencil on paper. Keep this direction u
 | Add or remove a company | `docs/companies.json` (check with `scraper.py check` first) |
 | Add a funding-news feed | Add `{"name", "url"}` to `news` in `docs/companies.json` (any RSS 2.0 feed) |
 | Hide a lead the Seed Finder got wrong | Add its name to `seedFinder.ignore` |
+| Update the LinkedIn Top Startups list (new one each fall) | Replace `topList` in `docs/companies.json`, and add any company that isn't in `companies` yet. Read the board's own text before trusting a slug: "parallel" on Greenhouse is a rail company and "profound" is a biotech |
 | Add a "backed by" badge | Add the company to `backers` in `docs/companies.json` |
 | Mark a startup as freshly seeded | Add `"seed": {"round": "…", "date": "YYYY-MM"}` to its entry |
 | Show more or fewer roles per company before folding | `PER_COMPANY` in `index.html` |

@@ -307,6 +307,14 @@ class WiderNetTests(unittest.TestCase):
         for name, who in CONFIG["backers"].items():
             self.assertTrue(name and who, name)
 
+    def test_top_list_companies_are_all_on_the_watchlist(self):
+        top, names = CONFIG["topList"]["companies"], {c["name"] for c in CONFIG["companies"]}
+        self.assertEqual(len(top), 50)
+        self.assertEqual(len(set(top)), 50)
+        self.assertEqual([n for n in top if n not in names], [])
+        keys = [scraper.norm_name(n) for c in CONFIG["companies"] for n in [c["name"]] + c.get("aliases", [])]
+        self.assertEqual(len(keys), len(set(keys)), "two companies share a name or alias")
+
     def test_seed_dates_are_readable(self):
         # The page ranks freshly seeded startups first; it reads "seed": {"round", "date": "YYYY" or "YYYY-MM"}.
         names = [c["name"] for c in CONFIG["companies"]]
