@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T20:00:20Z",
+ "updatedAt": "2026-12-23T19:41:58Z",
  "backfilled": [
   "GeekWire funding",
   "GeekWire seed rounds"
@@ -2696,6 +2696,14 @@
   {
    "stage": "funding",
    "amount": "$2M",
+   "date": "2026-12-22T21:06:26Z",
+   "sourceTitle": "Seattle startup raises $2M for models that manage stock and crypto moves",
+   "sourceUrl": "https://www.geekwire.com/2026/seattle-startup-raises-2m-for-models-that-manage-stock-and-crypto-moves/",
+   "home": true
+  },
+  {
+   "stage": "funding",
+   "amount": "$2M",
    "date": "2026-12-02T21:54:14Z",
    "sourceTitle": "Ex-AWS leaders raise $2M for Blunom, a Seattle-area startup aiming to rein in corporate AI",
    "sourceUrl": "https://www.geekwire.com/2026/ex-aws-leaders-raise-2m-for-blunom-a-seattle-area-startup-aiming-to-rein-in-corporate-ai/"
@@ -3105,13 +3113,6 @@
    "date": "2025-03-05T16:00:00Z",
    "sourceTitle": "This Seattle AI startup watches you work — then automates the tedious back-office tasks",
    "sourceUrl": "https://www.geekwire.com/2025/this-seattle-ai-startup-watches-you-work-then-automates-the-tedious-back-office-tasks/"
-  },
-  {
-   "stage": "pre-seed",
-   "amount": "$2.5M",
-   "date": "2025-02-27T18:12:25Z",
-   "sourceTitle": "Automating ‘science of war’: Exia Labs raises $2.5M to build AI for military operations",
-   "sourceUrl": "https://www.geekwire.com/2025/automating-science-of-war-exia-labs-raises-2-5m-to-build-ai-for-military-operations/"
   }
  ],
  "boards": {
