@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T23:30:09Z",
+ "updatedAt": "2026-12-29T20:56:55Z",
  "backfilled": [
   "GeekWire funding",
   "GeekWire seed rounds"
@@ -2678,17 +2678,6 @@
    "slug": "pendulum",
    "careersUrl": "https://jobs.lever.co/pendulum",
    "checkedAt": "2026-11-28T21:16:53Z",
-   "home": true
-  },
-  {
-   "name": "Good Therapeutics",
-   "stage": "funding",
-   "amount": "$8M",
-   "date": "2021-12-30T17:20:36Z",
-   "sourceTitle": "Good Therapeutics lands $8M to develop protein drugs that work only where needed in the body",
-   "sourceUrl": "https://www.geekwire.com/2021/good-therapeutics-lands-8m-to-develop-protein-drugs-that-work-only-where-needed-in-the-body/",
-   "firstSeen": "2026-11-27T04:43:54Z",
-   "checkedAt": "2026-12-28T23:30:09Z",
    "home": true
   }
  ],
